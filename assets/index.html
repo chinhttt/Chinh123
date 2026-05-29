@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html class="" lang="vi">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Stitch - Cẩm Nang Chăm Sóc Thú Cưng</title>
+    
+    <!-- Meta Descriptions for SEO -->
+    <meta name="description" content="Stitch Care - Cẩm nang chăm sóc thú cưng chuyên nghiệp và khoa học. Cung cấp kiến thức dinh dưỡng, lịch tiêm chủng và cách phòng trị dị ứng thức ăn cho chó mèo." />
+    <meta name="keywords" content="mèo con, chăm sóc mèo, dinh dưỡng cho mèo, thức ăn cho mèo, lịch tiêm phòng chó mèo, sỏi thận mèo" />
+    <meta name="author" content="Stitch Platform" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    
+    <!-- Google Fonts & Material Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    
+    <!-- Custom Project Stylesheet -->
+    <link rel="stylesheet" href="assets/css/styles.css" />
+
+    <!-- Custom inline body layout adjustment -->
+    <style>
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        main {
+            flex-grow: 1;
+        }
+    </style>
+</head>
+<body class="bg-background dark:bg-[#121314] text-on-surface dark:text-[#eae1da] font-body-md selection:bg-primary-container selection:text-on-primary-container transition-colors duration-300">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-3 pointer-events-none max-w-sm w-full px-4"></div>
+
+    <!-- Navigation Drawer Overlay (Mobile) -->
+    <div id="drawer-overlay" class="drawer-overlay fixed inset-0 bg-black/50 z-40 hidden opacity-0 transition-opacity">
+        <div id="drawer-content" class="drawer-content fixed top-0 left-0 bottom-0 w-80 max-w-[85vw] bg-surface dark:bg-[#1a1c1e] p-6 shadow-2xl flex flex-col justify-between transform -translate-x-full transition-transform z-50">
+            <div>
+                <div class="flex items-center justify-between mb-8">
+                    <span class="text-headline-md font-headline-md font-bold text-primary dark:text-inverse-primary">Stitch Handbook</span>
+                    <button id="close-drawer" class="material-symbols-outlined text-on-surface-variant dark:text-outline-variant p-1 rounded-full hover:bg-surface-container transition-colors">close</button>
+                </div>
+                <nav class="flex flex-col gap-4 text-headline-sm font-semibold">
+                    <a class="nav-drawer-link flex items-center gap-3 text-primary dark:text-inverse-primary" href="#home" onclick="toggleDrawer(false)">
+                        <span class="material-symbols-outlined">home</span> Trang chủ
+                    </a>
+                    <a class="nav-drawer-link flex items-center gap-3 text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-inverse-primary transition-colors" href="#bookmarks" onclick="toggleDrawer(false)">
+                        <span class="material-symbols-outlined">bookmark</span> Đã lưu của tôi
+                    </a>
+                    <hr class="border-outline-variant/30 my-2">
+                    <a class="nav-drawer-link flex items-center gap-3 text-on-surface-variant dark:text-outline-variant hover:text-primary transition-colors" href="#home?cat=Dinh dưỡng" onclick="toggleDrawer(false)">
+                        <span class="material-symbols-outlined">restaurant</span> Dinh dưỡng
+                    </a>
+                    <a class="nav-drawer-link flex items-center gap-3 text-on-surface-variant dark:text-outline-variant hover:text-primary transition-colors" href="#home?cat=Chăm sóc" onclick="toggleDrawer(false)">
+                        <span class="material-symbols-outlined">pets</span> Chăm sóc
+                    </a>
+                    <a class="nav-drawer-link flex items-center gap-3 text-on-surface-variant dark:text-outline-variant hover:text-primary transition-colors" href="#home?cat=Sức khỏe" onclick="toggleDrawer(false)">
+                        <span class="material-symbols-outlined">medical_services</span> Sức khỏe
+                    </a>
+                </nav>
+            </div>
+            <div class="border-t border-outline-variant/30 pt-4 flex flex-col gap-3">
+                <div class="flex items-center gap-3 text-label-md text-on-surface-variant">
+                    <img class="w-8 h-8 rounded-full border border-primary/20" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgH6lY3vBddqJWOI74B9utlr4-CUGLxha3-82bVf_RIuDCax0tnjLJQromr9v-hmGTAb9txG6hzcgqBn3PbRgiNN5Vteo1oOGZ6mTYTXaM3jTHvurQfj3913Gwq2jho96TgOnVoab_4EAeIWuokaeHWWmUVZA9AqIl7EwTNaS1UBwCKEeNIV1IODra7RSY6y1bXsIkiLJanuvsQDTIc6jvWc70z_WBchwJmDc0CHMqlBSxx4ryCM-vdlwh2xq-OVxGFkkHDPGKu8sz" alt="Stitch Care">
+                    <div>
+                        <p class="font-bold">Cẩm nang thú cưng</p>
+                        <p class="text-xs">Đồng hành cùng bé yêu</p>
+                    </div>
+                </div>
+                <p class="text-[11px] text-outline">© 2026 Stitch Platform</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search Overlay Modal -->
+    <div id="search-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex-col justify-start pt-16 px-4">
+        <div class="w-full max-w-2xl mx-auto bg-surface dark:bg-[#1a1c1e] rounded-xl overflow-hidden shadow-2xl flex flex-col max-h-[80vh]">
+            <div class="flex items-center border-b border-outline-variant/30 p-4 gap-3 bg-surface-container-low dark:bg-[#252729]">
+                <span class="material-symbols-outlined text-primary dark:text-inverse-primary text-[28px]">search</span>
+                <input id="search-modal-input" type="text" class="flex-grow bg-transparent border-none text-body-lg text-on-surface dark:text-[#eae1da] placeholder-outline focus:ring-0 outline-none" placeholder="Nhập từ khóa tìm kiếm (ví dụ: hạt, mèo con, uống nước...)" autocomplete="off">
+                <button id="close-search" class="material-symbols-outlined text-outline p-1 hover:bg-surface-container rounded-full transition-colors">close</button>
+            </div>
+            
+            <!-- Dynamic search results list -->
+            <div id="search-results" class="flex-grow overflow-y-auto p-4 space-y-4">
+                <div class="text-center text-outline py-8">
+                    <span class="material-symbols-outlined text-[48px] mb-2 text-outline-variant">find_in_page</span>
+                    <p class="text-body-md">Hãy gõ gì đó để tìm kiếm bài viết...</p>
+                </div>
+            </div>
+
+            <!-- Quick keywords footer -->
+            <div class="border-t border-outline-variant/20 p-4 bg-surface-container-low dark:bg-[#252729] flex flex-wrap items-center gap-2">
+                <span class="text-label-md text-on-surface-variant mr-2">Từ khóa hot:</span>
+                <button class="quick-search-tag px-3 py-1 bg-surface-container dark:bg-[#323436] rounded-full text-label-sm hover:text-primary dark:hover:text-inverse-primary transition-colors" data-keyword="mèo con">mèo con</button>
+                <button class="quick-search-tag px-3 py-1 bg-surface-container dark:bg-[#323436] rounded-full text-label-sm hover:text-primary dark:hover:text-inverse-primary transition-colors" data-keyword="pate">pate</button>
+                <button class="quick-search-tag px-3 py-1 bg-surface-container dark:bg-[#323436] rounded-full text-label-sm hover:text-primary dark:hover:text-inverse-primary transition-colors" data-keyword="dị ứng">dị ứng</button>
+                <button class="quick-search-tag px-3 py-1 bg-surface-container dark:bg-[#323436] rounded-full text-label-sm hover:text-primary dark:hover:text-inverse-primary transition-colors" data-keyword="tiêm phòng">tiêm phòng</button>
+                <button class="quick-search-tag px-3 py-1 bg-surface-container dark:bg-[#323436] rounded-full text-label-sm hover:text-primary dark:hover:text-inverse-primary transition-colors" data-keyword="uống nước">uống nước</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TopAppBar -->
+    <header class="bg-surface dark:bg-[#1a1c1e] border-b border-outline-variant/10 dark:border-outline-variant/5 docked full-width top-0 sticky z-40 transition-colors">
+        <div class="flex justify-between items-center px-container-padding py-stack-md w-full max-w-7xl mx-auto">
+            <div class="flex items-center gap-4">
+                <button id="open-drawer" class="material-symbols-outlined text-primary dark:text-inverse-primary p-2 hover:bg-surface-container dark:hover:bg-[#2d2f31] rounded-full active:scale-95 transition-all">menu</button>
+                <a href="#home" class="flex items-center gap-2 group">
+                    <span class="material-symbols-outlined text-primary dark:text-inverse-primary text-[32px] group-hover:rotate-12 transition-transform duration-300">pets</span>
+                    <h1 class="text-headline-md font-headline-md font-extrabold tracking-tight text-primary dark:text-inverse-primary">Stitch Care</h1>
+                </a>
+            </div>
+            
+            <nav class="hidden md:flex items-center gap-8 font-semibold">
+                <a id="nav-home" class="text-primary dark:text-inverse-primary border-b-2 border-primary dark:border-inverse-primary py-1 transition-all" href="#home">Bài viết</a>
+                <a id="nav-dinh-duong" class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-inverse-primary py-1 transition-all" href="#home?cat=Dinh dưỡng">Dinh dưỡng</a>
+                <a id="nav-cham-soc" class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-inverse-primary py-1 transition-all" href="#home?cat=Chăm sóc">Chăm sóc</a>
+                <a id="nav-suc-khoe" class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-inverse-primary py-1 transition-all" href="#home?cat=Sức khỏe">Sức khỏe</a>
+                <a id="nav-bookmarks" class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-inverse-primary flex items-center gap-1 py-1 transition-all" href="#bookmarks">
+                    <span class="material-symbols-outlined text-[20px]">bookmark</span> Đã lưu
+                </a>
+            </nav>
+            
+            <div class="flex items-center gap-2">
+                <button id="theme-toggle" class="material-symbols-outlined text-primary dark:text-inverse-primary p-2 hover:bg-surface-container dark:hover:bg-[#2d2f31] rounded-full active:scale-95 transition-all" title="Đổi giao diện">dark_mode</button>
+                <button id="trigger-search" class="material-symbols-outlined text-primary dark:text-inverse-primary p-2 hover:bg-surface-container dark:hover:bg-[#2d2f31] rounded-full active:scale-95 transition-all" title="Tìm kiếm">search</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="w-full max-w-7xl mx-auto px-container-padding py-stack-lg flex-grow">
+        
+        <!-- ================= HOME VIEW ================= -->
+        <div id="view-home" class="view-panel space-y-12">
+            <!-- Hero Featured Section -->
+            <div id="featured-hero-container">
+                <!-- Dynamic Hero injected here -->
+            </div>
+
+            <!-- Search, Tag Filter, and Heading Row -->
+            <div class="bg-surface-container-low dark:bg-[#1a1c1e] p-6 rounded-2xl border border-outline-variant/30 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div class="space-y-2">
+                    <h2 class="text-headline-md font-bold text-on-surface dark:text-[#f4f0ef]">Khám phá cẩm nang</h2>
+                    <p class="text-body-sm text-on-surface-variant">Lọc bài viết theo các chủ đề bạn quan tâm để chăm sóc pet tốt nhất</p>
+                </div>
+                
+                <!-- Category Filter Chips -->
+                <div class="flex flex-wrap gap-2 items-center" id="category-filter-chips">
+                    <button class="cat-filter-btn px-4 py-2 rounded-full font-label-md text-label-md bg-primary text-on-primary soft-tactile font-bold" data-category="Tất cả">
+                        Tất cả
+                    </button>
+                    <button class="cat-filter-btn px-4 py-2 rounded-full font-label-md text-label-md bg-surface-container-highest dark:bg-[#2d2f31] text-on-surface hover:bg-surface-variant transition-colors" data-category="Dinh dưỡng">
+                        Dinh dưỡng <span class="text-xs opacity-75" id="count-dinh-duong">(0)</span>
+                    </button>
+                    <button class="cat-filter-btn px-4 py-2 rounded-full font-label-md text-label-md bg-surface-container-highest dark:bg-[#2d2f31] text-on-surface hover:bg-surface-variant transition-colors" data-category="Chăm sóc">
+                        Chăm sóc <span class="text-xs opacity-75" id="count-cham-soc">(0)</span>
+                    </button>
+                    <button class="cat-filter-btn px-4 py-2 rounded-full font-label-md text-label-md bg-surface-container-highest dark:bg-[#2d2f31] text-on-surface hover:bg-surface-variant transition-colors" data-category="Sức khỏe">
+                        Sức khỏe <span class="text-xs opacity-75" id="count-suc-khoe">(0)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Articles Grid -->
+            <section class="space-y-6">
+                <div class="flex justify-between items-center">
+                    <h3 class="font-headline-md text-headline-md text-on-background dark:text-[#f4f0ef] font-bold" id="grid-title">Danh sách bài viết</h3>
+                    <span class="text-body-sm text-outline" id="grid-item-count">Đang tải...</span>
+                </div>
+                <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+                    <!-- Dynamic cards injected here -->
+                </div>
+            </section>
+
+            <!-- Interactive Newsletter Section -->
+            <section class="bg-gradient-to-r from-primary-container/20 to-primary-container/5 dark:from-[#352515] dark:to-[#1a1c1e] rounded-3xl p-8 md:p-12 relative overflow-hidden border border-outline-variant/30 max-w-5xl mx-auto">
+                <canvas id="confetti-canvas" class="absolute inset-0 pointer-events-none w-full h-full z-0"></canvas>
+                <div class="relative z-10 max-w-2xl space-y-4">
+                    <span class="inline-block px-3 py-1 bg-primary text-on-primary rounded-full text-label-sm font-bold">Bản tin miễn phí</span>
+                    <h3 class="text-display-lg font-display-lg font-extrabold text-primary dark:text-inverse-primary leading-tight">Nhận Cẩm Nang Chăm Sóc Thú Cưng PDF Miễn Phí!</h3>
+                    <p class="text-body-md text-on-surface-variant">Đăng ký bản tin hàng tuần từ Stitch để nhận những bí quyết dinh dưỡng, lịch tiêm phòng và cẩm nang nuôi pet khỏe mạnh từ chuyên gia thú y hàng đầu.</p>
+                    
+                    <form id="newsletter-form" class="flex flex-col sm:flex-row gap-3 pt-2">
+                        <div class="relative flex-grow">
+                            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">mail</span>
+                            <input type="email" required class="w-full bg-surface dark:bg-[#1a1c1e] text-on-surface border border-outline-variant/40 rounded-xl pl-10 pr-4 py-3 text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" placeholder="Địa chỉ email của bạn...">
+                        </div>
+                        <button type="submit" class="bg-primary text-on-primary font-bold px-8 py-3 rounded-xl soft-tactile flex items-center justify-center gap-2 whitespace-nowrap">
+                            <span class="material-symbols-outlined text-[20px]">send</span> Đăng ký ngay
+                        </button>
+                    </form>
+                    <p class="text-[11px] text-outline">Chúng tôi cam kết không spam và bảo mật thông tin 100%.</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= ARTICLE VIEW ================= -->
+        <div id="view-article" class="view-panel hidden max-w-4xl mx-auto space-y-8">
+            <!-- Breadcrumbs -->
+            <nav class="flex items-center gap-2 text-label-md font-label-md text-on-surface-variant dark:text-outline-variant">
+                <a class="hover:text-primary dark:hover:text-inverse-primary transition-colors flex items-center gap-1" href="#home">
+                    <span class="material-symbols-outlined text-[16px]">home</span> Trang chủ
+                </a>
+                <span class="material-symbols-outlined text-[16px] text-outline">chevron_right</span>
+                <span id="breadcrumb-category" class="hover:text-primary dark:hover:text-inverse-primary transition-colors cursor-pointer">Danh mục</span>
+                <span class="material-symbols-outlined text-[16px] text-outline">chevron_right</span>
+                <span id="breadcrumb-title" class="text-primary dark:text-inverse-primary font-bold truncate max-w-[200px] sm:max-w-none">Tên bài viết</span>
+            </nav>
+
+            <article class="bg-surface-container-lowest dark:bg-[#1a1c1e] rounded-3xl p-6 sm:p-8 md:p-10 border border-outline-variant/20 shadow-sm space-y-6">
+                <!-- Header Meta -->
+                <header class="space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-4">
+                        <span id="article-detail-cat" class="px-4 py-1.5 bg-primary-container dark:bg-primary-container/20 text-on-primary-container dark:text-primary-fixed-dim rounded-full text-label-md font-bold">Category</span>
+                        
+                        <!-- Floating actions -->
+                        <div class="flex items-center gap-2">
+                            <button id="detail-bookmark-btn" class="flex items-center justify-center w-10 h-10 bg-surface-container dark:bg-[#252729] rounded-full hover:bg-surface-variant text-primary hover:scale-105 active:scale-95 transition-all" title="Lưu bài viết">
+                                <span class="material-symbols-outlined">bookmark</span>
+                            </button>
+                            <button id="copy-top-link" class="flex items-center justify-center w-10 h-10 bg-surface-container dark:bg-[#252729] rounded-full hover:bg-surface-variant text-outline hover:scale-105 active:scale-95 transition-all" title="Sao chép link">
+                                <span class="material-symbols-outlined">link</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <h1 id="article-detail-title" class="font-display-lg text-display-lg font-extrabold leading-tight text-on-background dark:text-[#f4f0ef] tracking-tight">Title of Article</h1>
+                    
+                    <div class="flex flex-wrap items-center gap-stack-md py-4 border-y border-outline-variant/30">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center overflow-hidden border-2 border-primary/20">
+                                <img id="article-detail-author-avatar" alt="Author" class="w-full h-full object-cover" src="">
+                            </div>
+                            <div>
+                                <p id="article-detail-author-name" class="font-label-md text-label-md text-on-surface dark:text-[#e2e2e6] font-bold">Author Name</p>
+                                <p id="article-detail-author-role" class="font-body-sm text-body-sm text-on-surface-variant dark:text-outline-variant">Author Role</p>
+                            </div>
+                        </div>
+                        <div class="hidden sm:block h-10 w-[1px] bg-outline-variant/40"></div>
+                        <div class="flex items-center gap-4 text-on-surface-variant dark:text-outline-variant font-label-sm text-label-sm ml-auto sm:ml-0">
+                            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[18px]">calendar_today</span> <span id="article-detail-date">Date</span></span>
+                            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[18px]">schedule</span> <span id="article-detail-readtime">3 min read</span></span>
+                        </div>
+                    </div>
+                    
+                    <!-- Cover Image -->
+                    <div class="rounded-2xl overflow-hidden aspect-[16/9] shadow-md border border-outline-variant/20">
+                        <img id="article-detail-img" class="w-full h-full object-cover" src="" alt="Cover Image">
+                    </div>
+                </header>
+
+                <!-- Article Content Canvas -->
+                <div id="article-detail-content" class="prose dark:prose-invert max-w-none font-body-lg text-body-lg text-on-surface dark:text-[#eae1da] space-y-6 leading-relaxed border-b border-outline-variant/30 pb-8">
+                    <!-- HTML text gets dynamically injected here -->
+                </div>
+
+                <!-- Footer Sharing Options -->
+                <div class="py-stack-md flex flex-col sm:flex-row items-center justify-between gap-stack-md">
+                    <span class="font-label-md text-label-md text-on-surface-variant dark:text-outline-variant">Chia sẻ bài viết này qua:</span>
+                    <div class="flex items-center gap-stack-sm w-full sm:w-auto justify-end">
+                        <button class="share-fb-btn flex items-center justify-center gap-2 bg-primary text-on-primary px-5 py-2.5 rounded-full font-label-md text-label-md soft-tactile font-bold hover:brightness-115">
+                            <span class="material-symbols-outlined text-[18px] filled">share</span> Facebook
+                        </button>
+                        <button class="share-zalo-btn flex items-center justify-center gap-2 bg-surface-container-highest dark:bg-[#2d2f31] text-on-surface dark:text-[#eae1da] px-5 py-2.5 rounded-full font-label-md text-label-md hover:bg-surface-variant dark:hover:bg-[#3d3f41] transition-colors">
+                            Zalo
+                        </button>
+                        <button id="copy-bottom-link" class="copy-bottom-link flex items-center justify-center w-11 h-11 bg-surface-container-highest dark:bg-[#2d2f31] rounded-full text-on-surface dark:text-[#eae1da] hover:bg-surface-variant dark:hover:bg-[#3d3f41] transition-all" title="Copy Link">
+                            <span class="material-symbols-outlined">link</span>
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Related Posts Section -->
+            <section class="space-y-6">
+                <h3 class="font-headline-md text-headline-md text-on-background dark:text-[#f4f0ef] font-bold">Bài viết liên quan khác</h3>
+                <div id="related-posts-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+                    <!-- Related cards injected here -->
+                </div>
+            </section>
+
+            <!-- Dynamic Interactive Comments Board -->
+            <section class="bg-surface-container-lowest dark:bg-[#1a1c1e] rounded-3xl p-6 sm:p-8 border border-outline-variant/20 shadow-sm space-y-6">
+                <div class="flex items-center justify-between border-b border-outline-variant/30 pb-4">
+                    <h3 class="font-headline-md text-headline-md text-on-background dark:text-[#f4f0ef] font-bold" id="comments-header-title">Bình luận (0)</h3>
+                    <div class="flex items-center gap-2 text-label-md text-on-surface-variant">
+                        <span class="material-symbols-outlined text-[18px]">sort</span> Sắp xếp: Mới nhất
+                    </div>
+                </div>
+                
+                <!-- Comment input box -->
+                <div class="space-y-3">
+                    <div class="flex gap-3">
+                        <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary dark:text-inverse-primary font-bold flex-shrink-0">
+                            <span class="material-symbols-outlined text-[20px]">person</span>
+                        </div>
+                        <div class="flex-grow space-y-3">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                <input type="text" id="comment-author-name" class="bg-surface-container dark:bg-[#252729] border border-outline-variant/30 rounded-xl px-3 py-2 text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all placeholder-outline text-on-surface" placeholder="Tên của bạn (hoặc Ẩn danh)...">
+                                <input type="email" id="comment-author-email" class="bg-surface-container dark:bg-[#252729] border border-outline-variant/30 rounded-xl px-3 py-2 text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all placeholder-outline text-on-surface" placeholder="Email của bạn (không hiển thị)...">
+                            </div>
+                            <textarea id="comment-text" class="w-full bg-surface-container dark:bg-[#252729] border border-outline-variant/30 rounded-xl p-3 focus:border-primary focus:ring-1 focus:ring-primary transition-all text-body-md outline-none dark:text-[#eae1da] placeholder-outline min-h-[90px]" placeholder="Chia sẻ suy nghĩ của bạn..." rows="3"></textarea>
+                        </div>
+                    </div>
+                    <div class="flex justify-end pt-1">
+                        <button id="submit-comment-btn" class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-label-md text-label-md soft-tactile font-bold flex items-center gap-2">
+                            <span class="material-symbols-outlined text-[18px]">send</span> Gửi bình luận
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Actual comments list -->
+                <div id="comments-list" class="space-y-6 pt-4">
+                    <!-- Dynamic comments list injected here -->
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= BOOKMARKS VIEW ================= -->
+        <div id="view-bookmarks" class="view-panel hidden space-y-8">
+            <div class="bg-surface-container-low dark:bg-[#1a1c1e] p-8 rounded-3xl border border-outline-variant/30 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div class="space-y-2">
+                    <h2 class="text-headline-md font-bold text-on-surface dark:text-[#f4f0ef] flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary text-[32px]">bookmark</span> Bài viết đã lưu
+                    </h2>
+                    <p class="text-body-sm text-on-surface-variant">Danh sách cẩm nang chăm sóc bạn đã đánh dấu để đọc lại khi cần</p>
+                </div>
+                <button onclick="window.location.hash='#home'" class="bg-primary text-on-primary font-bold px-6 py-2.5 rounded-full soft-tactile text-label-md">
+                    Khám phá thêm bài viết
+                </button>
+            </div>
+
+            <div id="bookmarks-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+                <!-- Dynamically rendered bookmarked cards -->
+            </div>
+            
+            <!-- Empty state bookmarks -->
+            <div id="bookmarks-empty-state" class="hidden text-center py-20 bg-surface-container-lowest dark:bg-[#1a1c1e] rounded-3xl border border-dashed border-outline-variant p-8">
+                <span class="material-symbols-outlined text-[64px] text-outline-variant mb-4">collections_bookmark</span>
+                <h3 class="text-headline-sm font-bold text-on-surface mb-2">Chưa có bài viết nào được lưu</h3>
+                <p class="text-body-md text-outline mb-6 max-w-md mx-auto">Hãy nhấp vào biểu tượng Lưu (Bookmark) khi đọc các bài viết hay để lưu chúng lại đây nhé!</p>
+                <a href="#home" class="inline-block bg-primary text-on-primary px-6 py-3 rounded-full font-bold soft-tactile">Quay lại trang chủ</a>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-surface-container-highest dark:bg-[#161718] dark:border-t dark:border-outline-variant/10 full-width py-12 transition-colors">
+        <div class="w-full px-container-padding flex flex-col md:flex-row justify-between items-center gap-stack-lg max-w-7xl mx-auto">
+            <div class="flex flex-col items-center md:items-start gap-2">
+                <a href="#home" class="flex items-center gap-2 text-headline-sm font-bold text-primary dark:text-inverse-primary">
+                    <span class="material-symbols-outlined">pets</span> Stitch Care
+                </a>
+                <p class="font-label-sm text-label-sm text-on-surface-variant dark:text-outline-variant">© 2026 Stitch Platform. Chăm sóc thú cưng bằng cả trái tim.</p>
+            </div>
+            
+            <div class="flex flex-wrap justify-center gap-6">
+                <a class="text-on-surface-variant dark:text-outline-variant font-body-sm text-body-sm hover:text-primary dark:hover:text-inverse-primary underline transition-colors" href="#" onclick="showToast('Chức năng bảo mật đang được cập nhật!', 'info')">Chính sách bảo mật</a>
+                <a class="text-on-surface-variant dark:text-outline-variant font-body-sm text-body-sm hover:text-primary dark:hover:text-inverse-primary underline transition-colors" href="#" onclick="showToast('Điều khoản dịch vụ đang cập nhật!', 'info')">Điều khoản sử dụng</a>
+                <a class="text-on-surface-variant dark:text-outline-variant font-body-sm text-body-sm hover:text-primary dark:hover:text-inverse-primary underline transition-colors" href="#" onclick="showToast('Cảm ơn bạn đã quan tâm đến quảng cáo!', 'success')">Liên hệ quảng cáo</a>
+                <a class="text-on-surface-variant dark:text-outline-variant font-body-sm text-body-sm hover:text-primary dark:hover:text-inverse-primary underline transition-colors" href="#bookmarks">Mục đã lưu</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modular Script Injection -->
+    <script src="assets/js/app.js"></script>
+</body>
+</html>

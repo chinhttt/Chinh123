@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html class="" lang="vi">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Stitch - Cẩm Nang Chăm Sóc Thú Cưng</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <style>
+        :root {
+            --primary: #944a00;
+            --primary-rgb: 148, 74, 0;
+            --secondary: #456805;
+            --surface-container-low: #fbf2eb;
+            --surface-container: #f5ece5;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            user-select: none;
+        }
+
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .soft-tactile {
+            box-shadow: 0px 4px 0px rgba(148, 74, 0, 0.2);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .soft-tactile:active {
+            box-shadow: 0px 1px 0px rgba(148, 74, 0, 0.2);
+            transform: translateY(3px);
+        }
+
+        .ambient-glow {
+            box-shadow: 0px 10px 30px rgba(242, 140, 56, 0.06);
+        }
+
+        .dark .ambient-glow {
+            box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        /* View transitions */
+        .view-panel {
+            animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Image hover effects */
+        .zoom-img-container img {
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .zoom-img-container:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #fff8f4;
+        }
+        
+        .dark ::-webkit-scrollbar-track {
+            background: #1a1c1e;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #dbc2b2;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #887365;
+        }
+
+        /* Toast notifications */
+        .toast {
+            animation: slideInRight 0.3s cubic-bezier(0.16, 1, 0.3, 1) both,
+                       fadeOut 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards 2.7s;
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(120%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            to {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+        }
+
+        /* Reply box transition */
+        .reply-box {
+            animation: slideDown 0.25s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Drawer overlay animation */
+        .drawer-overlay {
+            transition: opacity 0.3s ease;
+        }
+        .drawer-content {
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Highlight styled text */
+        .search-match-hl {
+            background-color: rgba(242, 140, 56, 0.25);
+            border-radius: 2px;
+            font-weight: 600;
+            padding: 0 2px;
+            color: #944a00;
+        }
+        .dark .search-match-hl {
+            background-color: rgba(242, 140, 56, 0.4);
+            color: #ffb783;
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-background": "#1f1b17",
+                        "inverse-surface": "#34302b",
+                        "tertiary-container": "#aaa59d",
+                        "surface-variant": "#eae1da",
+                        "background": "#fff8f4",
+                        "on-primary-fixed-variant": "#713700",
+                        "inverse-primary": "#ffb783",
+                        "secondary": "#456805",
+                        "on-secondary-container": "#4b6f0d",
+                        "secondary-fixed-dim": "#aad46a",
+                        "outline": "#887365",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#dbc2b2",
+                        "tertiary-fixed": "#e7e2d9",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#c5f183",
+                        "surface-container": "#f5ece5",
+                        "on-primary-fixed": "#301400",
+                        "tertiary-fixed-dim": "#cbc6bd",
+                        "error": "#ba1a1a",
+                        "surface": "#fff8f4",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#e1d8d2",
+                        "on-secondary-fixed-variant": "#334f00",
+                        "on-primary-container": "#602e00",
+                        "secondary-container": "#c5f183",
+                        "surface-tint": "#944a00",
+                        "primary": "#944a00",
+                        "surface-bright": "#fff8f4",
+                        "surface-container-highest": "#eae1da",
+                        "on-surface": "#1f1b17",
+                        "on-tertiary-fixed": "#1d1b16",
+                        "tertiary": "#615e57",
+                        "surface-container-high": "#f0e7df",
+                        "on-tertiary-fixed-variant": "#494640",
+                        "surface-container-low": "#fbf2eb",
+                        "on-error-container": "#93000a",
+                        "primary-fixed": "#ffdcc5",
+                        "primary-container": "#f28c38",
+                        "on-secondary-fixed": "#121f00",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed-dim": "#ffb783",
+                        "on-surface-variant": "#554337",
+                        "on-primary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "on-tertiary-container": "#3d3b35",
+                        "inverse-on-surface": "#f8efe8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.5rem",
+                        "sm": "0.25rem",
+                        "md": "0.75rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "16px",
+                        "stack-lg": "24px",
+                        "container-padding": "20px",
+                        "base": "4px",
+                        "stack-sm": "8px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "body-sm": ["Be Vietnam Pro"],
+                        "body-md": ["Be Vietnam Pro"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "label-md": ["Plus Jakarta Sans"],
+                        "body-lg": ["Be Vietnam Pro"],
+                        "headline-sm": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", {"lineHeight": "14px", "fontWeight": "600"}],
+                        "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        main {
+            flex-grow: 1;
+        }
+    </style>
+</head>
+<body class="bg-background dark:bg-[#121314] text-on-surface dark:text-[#eae1da] font-body-md selection:bg-primary-container selection:text-on-primary-container transition-colors duration-300">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-3 pointer-events-none max-w-sm w-full px-4"></div>
+
+    <!-- Navigation Drawer Overlay (Mobile) -->
+    <div id="drawer-overlay" class="drawer-overlay fixed inset-0 bg-black/50 z-40 hidden opacity-0 transition-opacity">
+        <div id="drawer-content" class="drawer-content fixed top-0 left-0 bottom-0 w-80 max-w-[85vw] bg-surface dark:bg-[#1a1c1e] p-6 shadow-2xl flex flex-col justify-between transform -translate-x-full transition-transform z-50">
+            <div>
+                <div class="flex items-center justify-between mb-8">
+                    <span class="text-headline-md font-headline-md font-bold text-primary dark:text-inverse-primary">Stitch Handbook</span>
+                    <button id="close-drawer" class="material-symbols-outlined text-on-surface-variant dark:text-outline-variant p-1 rounded-full hover:bg-surface-container transition-colors">close</button>
+                </div>
+                <nav class="flex flex-col gap-4 text-headline-sm font-semibold">
+                    <a class="nav-drawer-link flex items-center gap-3 text-primary dark:text-inverse-primary" href="#home" onclick="toggleDrawer(false)">
+                        <span class="material-symbols-outlined">home</span> Trang chủ
+                    </a>
+                    <a class="nav-drawer-link flex items-center gap-3 text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-inverse-primary transition-colors" href="#bookmarks" onclick="toggleDrawer(false)">
+                        <span class="material-symbols-outlined">bookmark</span> Đã lưu của tôi
+                    </a>
+                    <hr class="border-outline-variant/30 my-2">
+                    <a class="nav-drawer-link flex items-center gap-3 text-on-surface-variant dark:text-outline-variant hover:text-primary transition-colors" href="#home?cat=Dinh dưỡng" onclick="toggleDrawer(false)">
+                        <span class="material-symbols-outlined">restaurant</span> Dinh dưỡng
+                    </a>
+                    <a class="nav-drawer-link flex items-center gap-3 text-on-surface-variant dark:text-outline-variant hover:text-primary transition-colors" href="#home?cat=Chăm sóc" onclick="toggleDrawer(false)">
+                        <span class="material-symbols-outlined">pets</span> Chăm sóc
+                    </a>
+                    <a class="nav-drawer-link flex items-center gap-3 text-on-surface-variant dark:text-outline-variant hover:text-primary transition-colors" href="#home?cat=Sức khỏe" onclick="toggleDrawer(false)">
+                        <span class="material-symbols-outlined">medical_services</span> Sức khỏe
+                    </a>
+                </nav>
+            </div>
+            <div class="border-t border-outline-variant/30 pt-4 flex flex-col gap-3">
+                <div class="flex items-center gap-3 text-label-md text-on-surface-variant">
+                    <img class="w-8 h-8 rounded-full border border-primary/20" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgH6lY3vBddqJWOI74B9utlr4-CUGLxha3-82bVf_RIuDCax0tnjLJQromr9v-hmGTAb9txG6hzcgqBn3PbRgiNN5Vteo1oOGZ6mTYTXaM3jTHvurQfj3913Gwq2jho96TgOnVoab_4EAeIWuokaeHWWmUVZA9AqIl7EwTNaS1UBwCKEeNIV1IODra7RSY6y1bXsIkiLJanuvsQDTIc6jvWc70z_WBchwJmDc0CHMqlBSxx4ryCM-vdlwh2xq-OVxGFkkHDPGKu8sz" alt="Stitch Care">
+                    <div>
+                        <p class="font-bold">Cẩm nang thú cưng</p>
+                        <p class="text-xs">Đồng hành cùng bé yêu</p>
+                    </div>
+                </div>
+                <p class="text-[11px] text-outline">© 2026 Stitch Platform</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search Overlay Modal -->
+    <div id="search-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex-col justify-start pt-16 px-4">
+        <div class="w-full max-w-2xl mx-auto bg-surface dark:bg-[#1a1c1e] rounded-xl overflow-hidden shadow-2xl flex flex-col max-h-[80vh]">
+            <div class="flex items-center border-b border-outline-variant/30 p-4 gap-3 bg-surface-container-low dark:bg-[#252729]">
+                <span class="material-symbols-outlined text-primary dark:text-inverse-primary text-[28px]">search</span>
+                <input id="search-modal-input" type="text" class="flex-grow bg-transparent border-none text-body-lg text-on-surface dark:text-[#eae1da] placeholder-outline focus:ring-0 outline-none" placeholder="Nhập từ khóa tìm kiếm (ví dụ: hạt, mèo con, uống nước...)" autocomplete="off">
+                <button id="close-search" class="material-symbols-outlined text-outline p-1 hover:bg-surface-container rounded-full transition-colors">close</button>
+            </div>
+            
+            <!-- Dynamic search results list -->
+            <div id="search-results" class="flex-grow overflow-y-auto p-4 space-y-4">
+                <div class="text-center text-outline py-8">
+                    <span class="material-symbols-outlined text-[48px] mb-2 text-outline-variant">find_in_page</span>
+                    <p class="text-body-md">Hãy gõ gì đó để tìm kiếm bài viết...</p>
+                </div>
+            </div>
+
+            <!-- Quick keywords footer -->
+            <div class="border-t border-outline-variant/20 p-4 bg-surface-container-low dark:bg-[#252729] flex flex-wrap items-center gap-2">
+                <span class="text-label-md text-on-surface-variant mr-2">Từ khóa hot:</span>
+                <button class="quick-search-tag px-3 py-1 bg-surface-container dark:bg-[#323436] rounded-full text-label-sm hover:text-primary dark:hover:text-inverse-primary transition-colors" data-keyword="mèo con">mèo con</button>
+                <button class="quick-search-tag px-3 py-1 bg-surface-container dark:bg-[#323436] rounded-full text-label-sm hover:text-primary dark:hover:text-inverse-primary transition-colors" data-keyword="pate">pate</button>
+                <button class="quick-search-tag px-3 py-1 bg-surface-container dark:bg-[#323436] rounded-full text-label-sm hover:text-primary dark:hover:text-inverse-primary transition-colors" data-keyword="dị ứng">dị ứng</button>
+                <button class="quick-search-tag px-3 py-1 bg-surface-container dark:bg-[#323436] rounded-full text-label-sm hover:text-primary dark:hover:text-inverse-primary transition-colors" data-keyword="tiêm phòng">tiêm phòng</button>
+                <button class="quick-search-tag px-3 py-1 bg-surface-container dark:bg-[#323436] rounded-full text-label-sm hover:text-primary dark:hover:text-inverse-primary transition-colors" data-keyword="uống nước">uống nước</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TopAppBar -->
+    <header class="bg-surface dark:bg-[#1a1c1e] border-b border-outline-variant/10 dark:border-outline-variant/5 docked full-width top-0 sticky z-40 transition-colors">
+        <div class="flex justify-between items-center px-container-padding py-stack-md w-full max-w-7xl mx-auto">
+            <div class="flex items-center gap-4">
+                <button id="open-drawer" class="material-symbols-outlined text-primary dark:text-inverse-primary p-2 hover:bg-surface-container dark:hover:bg-[#2d2f31] rounded-full active:scale-95 transition-all">menu</button>
+                <a href="#home" class="flex items-center gap-2 group">
+                    <span class="material-symbols-outlined text-primary dark:text-inverse-primary text-[32px] group-hover:rotate-12 transition-transform duration-300">pets</span>
+                    <h1 class="text-headline-md font-headline-md font-extrabold tracking-tight text-primary dark:text-inverse-primary">Stitch Care</h1>
+                </a>
+            </div>
+            
+            <nav class="hidden md:flex items-center gap-8 font-semibold">
+                <a id="nav-home" class="text-primary dark:text-inverse-primary border-b-2 border-primary dark:border-inverse-primary py-1 transition-all" href="#home">Bài viết</a>
+                <a id="nav-dinh-duong" class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-inverse-primary py-1 transition-all" href="#home?cat=Dinh dưỡng">Dinh dưỡng</a>
+                <a id="nav-cham-soc" class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-inverse-primary py-1 transition-all" href="#home?cat=Chăm sóc">Chăm sóc</a>
+                <a id="nav-suc-khoe" class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-inverse-primary py-1 transition-all" href="#home?cat=Sức khỏe">Sức khỏe</a>
+                <a id="nav-bookmarks" class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-inverse-primary flex items-center gap-1 py-1 transition-all" href="#bookmarks">
+                    <span class="material-symbols-outlined text-[20px]">bookmark</span> Đã lưu
+                </a>
+            </nav>
+            
+            <div class="flex items-center gap-2">
+                <button id="theme-toggle" class="material-symbols-outlined text-primary dark:text-inverse-primary p-2 hover:bg-surface-container dark:hover:bg-[#2d2f31] rounded-full active:scale-95 transition-all" title="Đổi giao diện">dark_mode</button>
+                <button id="trigger-search" class="material-symbols-outlined text-primary dark:text-inverse-primary p-2 hover:bg-surface-container dark:hover:bg-[#2d2f31] rounded-full active:scale-95 transition-all" title="Tìm kiếm">search</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="w-full max-w-7xl mx-auto px-container-padding py-stack-lg flex-grow">
+        
+        <!-- ================= HOME VIEW ================= -->
+        <div id="view-home" class="view-panel space-y-12">
+            <!-- Hero Featured Section -->
+            <div id="featured-hero-container">
+                <!-- Dynamic Hero injected here -->
+            </div>
+
+            <!-- Search, Tag Filter, and Heading Row -->
+            <div class="bg-surface-container-low dark:bg-[#1a1c1e] p-6 rounded-2xl border border-outline-variant/30 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div class="space-y-2">
+                    <h2 class="text-headline-md font-bold text-on-surface dark:text-[#f4f0ef]">Khám phá cẩm nang</h2>
+                    <p class="text-body-sm text-on-surface-variant">Lọc bài viết theo các chủ đề bạn quan tâm để chăm sóc pet tốt nhất</p>
+                </div>
+                
+                <!-- Category Filter Chips -->
+                <div class="flex flex-wrap gap-2 items-center" id="category-filter-chips">
+                    <button class="cat-filter-btn px-4 py-2 rounded-full font-label-md text-label-md bg-primary text-on-primary soft-tactile font-bold" data-category="Tất cả">
+                        Tất cả
+                    </button>
+                    <button class="cat-filter-btn px-4 py-2 rounded-full font-label-md text-label-md bg-surface-container-highest dark:bg-[#2d2f31] text-on-surface hover:bg-surface-variant transition-colors" data-category="Dinh dưỡng">
+                        Dinh dưỡng <span class="text-xs opacity-75" id="count-dinh-duong">(0)</span>
+                    </button>
+                    <button class="cat-filter-btn px-4 py-2 rounded-full font-label-md text-label-md bg-surface-container-highest dark:bg-[#2d2f31] text-on-surface hover:bg-surface-variant transition-colors" data-category="Chăm sóc">
+                        Chăm sóc <span class="text-xs opacity-75" id="count-cham-soc">(0)</span>
+                    </button>
+                    <button class="cat-filter-btn px-4 py-2 rounded-full font-label-md text-label-md bg-surface-container-highest dark:bg-[#2d2f31] text-on-surface hover:bg-surface-variant transition-colors" data-category="Sức khỏe">
+                        Sức khỏe <span class="text-xs opacity-75" id="count-suc-khoe">(0)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Articles Grid -->
+            <section class="space-y-6">
+                <div class="flex justify-between items-center">
+                    <h3 class="font-headline-md text-headline-md text-on-background dark:text-[#f4f0ef] font-bold" id="grid-title">Danh sách bài viết</h3>
+                    <span class="text-body-sm text-outline" id="grid-item-count">Đang tải...</span>
+                </div>
+                <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+                    <!-- Dynamic cards injected here -->
+                </div>
+            </section>
+
+            <!-- Interactive Newsletter Section -->
+            <section class="bg-gradient-to-r from-primary-container/20 to-primary-container/5 dark:from-[#352515] dark:to-[#1a1c1e] rounded-3xl p-8 md:p-12 relative overflow-hidden border border-outline-variant/30 max-w-5xl mx-auto">
+                <canvas id="confetti-canvas" class="absolute inset-0 pointer-events-none w-full h-full z-0"></canvas>
+                <div class="relative z-10 max-w-2xl space-y-4">
+                    <span class="inline-block px-3 py-1 bg-primary text-on-primary rounded-full text-label-sm font-bold">Bản tin miễn phí</span>
+                    <h3 class="text-display-lg font-display-lg font-extrabold text-primary dark:text-inverse-primary leading-tight">Nhận Cẩm Nang Chăm Sóc Thú Cưng PDF Miễn Phí!</h3>
+                    <p class="text-body-md text-on-surface-variant">Đăng ký bản tin hàng tuần từ Stitch để nhận những bí quyết dinh dưỡng, lịch tiêm phòng và cẩm nang nuôi pet khỏe mạnh từ chuyên gia thú y hàng đầu.</p>
+                    
+                    <form id="newsletter-form" class="flex flex-col sm:flex-row gap-3 pt-2">
+                        <div class="relative flex-grow">
+                            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">mail</span>
+                            <input type="email" required class="w-full bg-surface dark:bg-[#1a1c1e] text-on-surface border border-outline-variant/40 rounded-xl pl-10 pr-4 py-3 text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" placeholder="Địa chỉ email của bạn...">
+                        </div>
+                        <button type="submit" class="bg-primary text-on-primary font-bold px-8 py-3 rounded-xl soft-tactile flex items-center justify-center gap-2 whitespace-nowrap">
+                            <span class="material-symbols-outlined text-[20px]">send</span> Đăng ký ngay
+                        </button>
+                    </form>
+                    <p class="text-[11px] text-outline">Chúng tôi cam kết không spam và bảo mật thông tin 100%.</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= ARTICLE VIEW ================= -->
+        <div id="view-article" class="view-panel hidden max-w-4xl mx-auto space-y-8">
+            <!-- Breadcrumbs -->
+            <nav class="flex items-center gap-2 text-label-md font-label-md text-on-surface-variant dark:text-outline-variant">
+                <a class="hover:text-primary dark:hover:text-inverse-primary transition-colors flex items-center gap-1" href="#home">
+                    <span class="material-symbols-outlined text-[16px]">home</span> Trang chủ
+                </a>
+                <span class="material-symbols-outlined text-[16px] text-outline">chevron_right</span>
+                <span id="breadcrumb-category" class="hover:text-primary dark:hover:text-inverse-primary transition-colors cursor-pointer">Danh mục</span>
+                <span class="material-symbols-outlined text-[16px] text-outline">chevron_right</span>
+                <span id="breadcrumb-title" class="text-primary dark:text-inverse-primary font-bold truncate max-w-[200px] sm:max-w-none">Tên bài viết</span>
+            </nav>
+
+            <article class="bg-surface-container-lowest dark:bg-[#1a1c1e] rounded-3xl p-6 sm:p-8 md:p-10 border border-outline-variant/20 shadow-sm space-y-6">
+                <!-- Header Meta -->
+                <header class="space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-4">
+                        <span id="article-detail-cat" class="px-4 py-1.5 bg-primary-container dark:bg-primary-container/20 text-on-primary-container dark:text-primary-fixed-dim rounded-full text-label-md font-bold">Category</span>
+                        
+                        <!-- Floating actions -->
+                        <div class="flex items-center gap-2">
+                            <button id="detail-bookmark-btn" class="flex items-center justify-center w-10 h-10 bg-surface-container dark:bg-[#252729] rounded-full hover:bg-surface-variant text-primary hover:scale-105 active:scale-95 transition-all" title="Lưu bài viết">
+                                <span class="material-symbols-outlined">bookmark</span>
+                            </button>
+                            <button id="copy-top-link" class="flex items-center justify-center w-10 h-10 bg-surface-container dark:bg-[#252729] rounded-full hover:bg-surface-variant text-outline hover:scale-105 active:scale-95 transition-all" title="Sao chép link">
+                                <span class="material-symbols-outlined">link</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <h1 id="article-detail-title" class="font-display-lg text-display-lg font-extrabold leading-tight text-on-background dark:text-[#f4f0ef] tracking-tight">Title of Article</h1>
+                    
+                    <div class="flex flex-wrap items-center gap-stack-md py-4 border-y border-outline-variant/30">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center overflow-hidden border-2 border-primary/20">
+                                <img id="article-detail-author-avatar" alt="Author" class="w-full h-full object-cover" src="">
+                            </div>
+                            <div>
+                                <p id="article-detail-author-name" class="font-label-md text-label-md text-on-surface dark:text-[#e2e2e6] font-bold">Author Name</p>
+                                <p id="article-detail-author-role" class="font-body-sm text-body-sm text-on-surface-variant dark:text-outline-variant">Author Role</p>
+                            </div>
+                        </div>
+                        <div class="hidden sm:block h-10 w-[1px] bg-outline-variant/40"></div>
+                        <div class="flex items-center gap-4 text-on-surface-variant dark:text-outline-variant font-label-sm text-label-sm ml-auto sm:ml-0">
+                            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[18px]">calendar_today</span> <span id="article-detail-date">Date</span></span>
+                            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[18px]">schedule</span> <span id="article-detail-readtime">3 min read</span></span>
+                        </div>
+                    </div>
+                    
+                    <!-- Cover Image -->
+                    <div class="rounded-2xl overflow-hidden aspect-[16/9] shadow-md border border-outline-variant/20">
+                        <img id="article-detail-img" class="w-full h-full object-cover" src="" alt="Cover Image">
+                    </div>
+                </header>
+
+                <!-- Article Content Canvas -->
+                <div id="article-detail-content" class="prose dark:prose-invert max-w-none font-body-lg text-body-lg text-on-surface dark:text-[#eae1da] space-y-6 leading-relaxed border-b border-outline-variant/30 pb-8">
+                    <!-- HTML text gets dynamically injected here -->
+                </div>
+
+                <!-- Footer Sharing Options -->
+                <div class="py-stack-md flex flex-col sm:flex-row items-center justify-between gap-stack-md">
+                    <span class="font-label-md text-label-md text-on-surface-variant dark:text-outline-variant">Chia sẻ bài viết này qua:</span>
+                    <div class="flex items-center gap-stack-sm w-full sm:w-auto justify-end">
+                        <button class="share-fb-btn flex items-center justify-center gap-2 bg-primary text-on-primary px-5 py-2.5 rounded-full font-label-md text-label-md soft-tactile font-bold hover:brightness-115">
+                            <span class="material-symbols-outlined text-[18px] filled">share</span> Facebook
+                        </button>
+                        <button class="share-zalo-btn flex items-center justify-center gap-2 bg-surface-container-highest dark:bg-[#2d2f31] text-on-surface dark:text-[#eae1da] px-5 py-2.5 rounded-full font-label-md text-label-md hover:bg-surface-variant dark:hover:bg-[#3d3f41] transition-colors">
+                            Zalo
+                        </button>
+                        <button id="copy-bottom-link" class="copy-bottom-link flex items-center justify-center w-11 h-11 bg-surface-container-highest dark:bg-[#2d2f31] rounded-full text-on-surface dark:text-[#eae1da] hover:bg-surface-variant dark:hover:bg-[#3d3f41] transition-all" title="Copy Link">
+                            <span class="material-symbols-outlined">link</span>
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Related Posts Section -->
+            <section class="space-y-6">
+                <h3 class="font-headline-md text-headline-md text-on-background dark:text-[#f4f0ef] font-bold">Bài viết liên quan khác</h3>
+                <div id="related-posts-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+                    <!-- Related cards injected here -->
+                </div>
+            </section>
+
+            <!-- Dynamic Interactive Comments Board -->
+            <section class="bg-surface-container-lowest dark:bg-[#1a1c1e] rounded-3xl p-6 sm:p-8 border border-outline-variant/20 shadow-sm space-y-6">
+                <div class="flex items-center justify-between border-b border-outline-variant/30 pb-4">
+                    <h3 class="font-headline-md text-headline-md text-on-background dark:text-[#f4f0ef] font-bold" id="comments-header-title">Bình luận (0)</h3>
+                    <div class="flex items-center gap-2 text-label-md text-on-surface-variant">
+                        <span class="material-symbols-outlined text-[18px]">sort</span> Sắp xếp: Mới nhất
+                    </div>
+                </div>
+                
+                <!-- Comment input box -->
+                <div class="space-y-3">
+                    <div class="flex gap-3">
+                        <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary dark:text-inverse-primary font-bold flex-shrink-0">
+                            <span class="material-symbols-outlined text-[20px]">person</span>
+                        </div>
+                        <div class="flex-grow space-y-3">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                <input type="text" id="comment-author-name" class="bg-surface-container dark:bg-[#252729] border border-outline-variant/30 rounded-xl px-3 py-2 text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all placeholder-outline text-on-surface" placeholder="Tên của bạn (hoặc Ẩn danh)...">
+                                <input type="email" id="comment-author-email" class="bg-surface-container dark:bg-[#252729] border border-outline-variant/30 rounded-xl px-3 py-2 text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all placeholder-outline text-on-surface" placeholder="Email của bạn (không hiển thị)...">
+                            </div>
+                            <textarea id="comment-text" class="w-full bg-surface-container dark:bg-[#252729] border border-outline-variant/30 rounded-xl p-3 focus:border-primary focus:ring-1 focus:ring-primary transition-all text-body-md outline-none dark:text-[#eae1da] placeholder-outline min-h-[90px]" placeholder="Chia sẻ suy nghĩ của bạn..." rows="3"></textarea>
+                        </div>
+                    </div>
+                    <div class="flex justify-end pt-1">
+                        <button id="submit-comment-btn" class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-label-md text-label-md soft-tactile font-bold flex items-center gap-2">
+                            <span class="material-symbols-outlined text-[18px]">send</span> Gửi bình luận
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Actual comments list -->
+                <div id="comments-list" class="space-y-6 pt-4">
+                    <!-- Dynamic comments list injected here -->
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= BOOKMARKS VIEW ================= -->
+        <div id="view-bookmarks" class="view-panel hidden space-y-8">
+            <div class="bg-surface-container-low dark:bg-[#1a1c1e] p-8 rounded-3xl border border-outline-variant/30 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div class="space-y-2">
+                    <h2 class="text-headline-md font-bold text-on-surface dark:text-[#f4f0ef] flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary text-[32px]">bookmark</span> Bài viết đã lưu
+                    </h2>
+                    <p class="text-body-sm text-on-surface-variant">Danh sách cẩm nang chăm sóc bạn đã đánh dấu để đọc lại khi cần</p>
+                </div>
+                <button onclick="window.location.hash='#home'" class="bg-primary text-on-primary font-bold px-6 py-2.5 rounded-full soft-tactile text-label-md">
+                    Khám phá thêm bài viết
+                </button>
+            </div>
+
+            <div id="bookmarks-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+                <!-- Dynamically rendered bookmarked cards -->
+            </div>
+            
+            <!-- Empty state bookmarks -->
+            <div id="bookmarks-empty-state" class="hidden text-center py-20 bg-surface-container-lowest dark:bg-[#1a1c1e] rounded-3xl border border-dashed border-outline-variant p-8">
+                <span class="material-symbols-outlined text-[64px] text-outline-variant mb-4">collections_bookmark</span>
+                <h3 class="text-headline-sm font-bold text-on-surface mb-2">Chưa có bài viết nào được lưu</h3>
+                <p class="text-body-md text-outline mb-6 max-w-md mx-auto">Hãy nhấp vào biểu tượng Lưu (Bookmark) khi đọc các bài viết hay để lưu chúng lại đây nhé!</p>
+                <a href="#home" class="inline-block bg-primary text-on-primary px-6 py-3 rounded-full font-bold soft-tactile">Quay lại trang chủ</a>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-surface-container-highest dark:bg-[#161718] dark:border-t dark:border-outline-variant/10 full-width py-12 transition-colors">
+        <div class="w-full px-container-padding flex flex-col md:flex-row justify-between items-center gap-stack-lg max-w-7xl mx-auto">
+            <div class="flex flex-col items-center md:items-start gap-2">
+                <a href="#home" class="flex items-center gap-2 text-headline-sm font-bold text-primary dark:text-inverse-primary">
+                    <span class="material-symbols-outlined">pets</span> Stitch Care
+                </a>
+                <p class="font-label-sm text-label-sm text-on-surface-variant dark:text-outline-variant">© 2026 Stitch Platform. Chăm sóc thú cưng bằng cả trái tim.</p>
+            </div>
+            
+            <div class="flex flex-wrap justify-center gap-6">
+                <a class="text-on-surface-variant dark:text-outline-variant font-body-sm text-body-sm hover:text-primary dark:hover:text-inverse-primary underline transition-colors" href="#" onclick="showToast('Chức năng bảo mật đang được cập nhật!', 'info')">Chính sách bảo mật</a>
+                <a class="text-on-surface-variant dark:text-outline-variant font-body-sm text-body-sm hover:text-primary dark:hover:text-inverse-primary underline transition-colors" href="#" onclick="showToast('Điều khoản dịch vụ đang cập nhật!', 'info')">Điều khoản sử dụng</a>
+                <a class="text-on-surface-variant dark:text-outline-variant font-body-sm text-body-sm hover:text-primary dark:hover:text-inverse-primary underline transition-colors" href="#" onclick="showToast('Cảm ơn bạn đã quan tâm đến quảng cáo!', 'success')">Liên hệ quảng cáo</a>
+                <a class="text-on-surface-variant dark:text-outline-variant font-body-sm text-body-sm hover:text-primary dark:hover:text-inverse-primary underline transition-colors" href="#bookmarks">Mục đã lưu</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Core App Logic Script -->
+    <script>
+        // ================= MOCK ARTICLE DATABASE =================
+        const ARTICLE_DB = [
+            {
+                id: 1,
+                title: "Cách chọn thức ăn cho mèo con đúng cách",
+                category: "Dinh dưỡng",
+                readtime: "3 phút đọc",
+                date: "15 Tháng 5, 2024",
+                author: "Minh Anh",
+                authorRole: "Tác giả chuyên môn",
+                authorAvatar: "https://lh3.googleusercontent.com/aida-public/AB6AXuDgH6lY3vBddqJWOI74B9utlr4-CUGLxha3-82bVf_RIuDCax0tnjLJQromr9v-hmGTAb9txG6hzcgqBn3PbRgiNN5Vteo1oOGZ6mTYTXaM3jTHvurQfj3913Gwq2jho96TgOnVoab_4EAeIWuokaeHWWmUVZA9AqIl7EwTNaS1UBwCKEeNIV1IODra7RSY6y1bXsIkiLJanuvsQDTIc6jvWc70z_WBchwJmDc0CHMqlBSxx4ryCM-vdlwh2xq-OVxGFkkHDPGKu8sz",
+                image: "https://lh3.googleusercontent.com/aida-public/AB6AXuAeuM46LtXfT1_MfoR12anKso0jqaXAblGiquTjSjl60OkxzK7jCiuOSMjpAoqouJ6gPHAZAcS_gnTvwj5rN_IvxsaUAheEBzqPwvIDpd_JUCDNB4AIcH0l3apOZaFnuC58jhosrtgWrNKMMXMDMSSVIEkxDYiXVAr_vkz5zb0RFvNmdZAvCTCkrRkCqN-ziwH4AQ5dVYKpaXFJBIUp9xCkrM3326Hz3mzx4Enz79Ln_SfwoGcy4r9YiXVoasFSwN2weEZ5xWDToANq",
+                description: "Chọn thức ăn cho mèo con dưới 12 tháng tuổi đòi hỏi hiểu rõ nhu cầu dinh dưỡng đặc thù của hệ xương, cơ bắp và tiêu hóa.",
+                content: `
+                    <p>Chọn thức ăn cho mèo con không chỉ đơn giản là mua một bao hạt bất kỳ tại cửa hàng. Giai đoạn dưới 12 tháng tuổi là thời điểm vàng để phát triển hệ xương, cơ bắp và trí não cho người bạn nhỏ của bạn.</p>
+                    
+                    <h2 class="text-headline-md font-bold text-primary dark:text-inverse-primary mt-6 mb-3">Tại sao mèo con cần chế độ ăn riêng?</h2>
+                    <p>Khác với mèo trưởng thành, mèo con có nhu cầu năng lượng cao gấp 2-3 lần tính theo trọng lượng cơ thể. Dạ dày của chúng còn khá nhỏ, đòi hỏi thức ăn phải giàu dinh dưỡng nhưng vẫn dễ tiêu hóa.</p>
+                    
+                    <div class="bg-surface-container dark:bg-[#2d2f31] p-6 rounded-2xl border-l-4 border-primary dark:border-inverse-primary my-6 italic">
+                        <p class="font-body-md text-on-surface-variant dark:text-outline-variant mb-0">"Quy tắc vàng: Luôn đảm bảo Protein là thành phần đầu tiên ghi trên nhãn bao bì thức ăn. Mèo là động vật ăn thịt bắt buộc và đòi hỏi lượng protein chất lượng từ động vật."</p>
+                    </div>
+                    
+                    <h2 class="text-headline-md font-bold text-primary dark:text-inverse-primary mt-6 mb-3">Các tiêu chí lựa chọn hạt và pate</h2>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li><strong>Hàm lượng Protein:</strong> Nên đạt tối thiểu từ 30% - 45% từ đạm động vật sạch.</li>
+                        <li><strong>DHA & Taurine:</strong> Hỗ trợ phát triển tối đa thị giác và trí thông minh, cải thiện trí nhớ.</li>
+                        <li><strong>Canxi và Phốt pho:</strong> Tỷ lệ cân bằng vàng để giúp phát triển khung xương vững chắc, thẳng thắn.</li>
+                        <li><strong>Kích thước hạt:</strong> Hạt nhỏ, xốp, dễ nhai để không gây áp lực hoặc làm gãy răng sữa của bé mèo.</li>
+                    </ul>
+                    
+                    <h3 class="text-headline-sm font-bold text-on-background mt-4 mb-2">Nên chọn thức ăn khô hay thức ăn ướt?</h3>
+                    <p>Tốt nhất là sự kết hợp cân đối của cả hai. Thức ăn khô giúp làm sạch mảng bám răng hiệu quả, trong khi thức ăn ướt (pate) cung cấp lượng nước tự nhiên dồi dào, ngăn ngừa nguy cơ sỏi thận và đường tiết niệu sau này ở mèo cưng.</p>
+                `
+            },
+            {
+                id: 2,
+                title: "5 mẹo giúp mèo uống nhiều nước hơn mỗi ngày",
+                category: "Chăm sóc",
+                readtime: "2 phút đọc",
+                date: "12 Tháng 5, 2024",
+                author: "Bác sĩ Ngọc Lan",
+                authorRole: "Bác sĩ thú y",
+                authorAvatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=200",
+                image: "https://lh3.googleusercontent.com/aida-public/AB6AXuAnWPgH64rwTNt0rbnPD5KTSwhIHljlUN0a4FN1iO6e-i09p-xPASaepXmXzQDHc-4-mDcpNoAn8VyhGLPP8nQI2i6t2aEHBUnLNL4TXW5l4bqkhqrnqnkPImwi57r9X83UJ57MZKRfYZ1rVCFRgQ6UmChTpqlkxofz2mXTGwMJIDCUVtuJlxSFBEJBV4ACQLCGz_-ahdG5PO11oX8ZT-XJPAQVuKEiIEZwJWSJzgCXmOUbwFmWvWMstLeJPcKgB6pEFYFPE35oKScu",
+                description: "Mèo thường lười uống nước, dẫn đến nguy cơ cao mắc bệnh sỏi thận và đường tiết niệu. Hãy áp dụng ngay các mẹo sau để bảo vệ sức khỏe bé yêu.",
+                content: `
+                    <p>Trong tự nhiên, tổ tiên của loài mèo hấp thụ nước chủ yếu thông qua con mồi. Do đó, mèo nhà ngày nay có xu hướng rất ít uống nước trực tiếp từ bát, điều này gây nên nguy cơ bị các bệnh nghiêm trọng về thận và đường tiết niệu.</p>
+                    
+                    <h2 class="text-headline-md font-bold text-primary dark:text-inverse-primary mt-6 mb-3">1. Sử dụng đài phun nước tự động</h2>
+                    <p>Mèo cực kỳ bị thu hút bởi nước chuyển động. Một chiếc đài phun nước tuần hoàn không chỉ giữ nguồn nước luôn mát lạnh, giàu oxy mà còn kích thích sự tò mò của mèo, thúc đẩy chúng uống nước nhiều hơn.</p>
+                    
+                    <h2 class="text-headline-md font-bold text-primary dark:text-inverse-primary mt-6 mb-3">2. Đặt bát nước xa bát thức ăn</h2>
+                    <p>Theo bản năng hoang dã, mèo sẽ không uống nước gần khu vực ăn uống hoặc đi vệ sinh vì lo sợ nguồn nước bị nhiễm khuẩn. Hãy thử di chuyển bát nước ra xa khu vực ăn ít nhất 1-2 mét và quan sát phản ứng của bé.</p>
+                    
+                    <div class="bg-surface-container dark:bg-[#2d2f31] p-6 rounded-2xl border-l-4 border-secondary my-6 italic">
+                        <p class="font-body-md text-on-surface-variant dark:text-outline-variant mb-0">"Mẹo nhỏ: Hãy đặt nhiều bát nước sạch ở các góc phòng khác nhau trong nhà. Mèo sẽ uống nước mỗi khi chúng vô tình đi ngang qua!"</p>
+                    </div>
+
+                    <h2 class="text-headline-md font-bold text-primary dark:text-inverse-primary mt-6 mb-3">3. Thay nước thường xuyên</h2>
+                    <p>Khứu giác của mèo nhạy bén hơn con người gấp nhiều lần. Nước để lâu quá 24h sẽ tích tụ bụi bẩn và mất đi mùi vị tươi mới. Bạn nên vệ sinh bát nước và thay nước mới ít nhất 2 lần/ngày.</p>
+                    
+                    <h2 class="text-headline-md font-bold text-primary dark:text-inverse-primary mt-6 mb-3">4. Bổ sung Pate vào thực đơn</h2>
+                    <p>Pate chứa tới 75-80% lượng nước tự nhiên. Đây là cách trực tiếp và hiệu quả nhất để cung cấp nước nếu mèo của bạn nhất quyết không chịu uống thêm nước trực tiếp.</p>
+                `
+            },
+            {
+                id: 3,
+                title: "Dấu hiệu nhận biết mèo bị dị ứng thức ăn",
+                category: "Sức khỏe",
+                readtime: "4 phút đọc",
+                date: "10 Tháng 5, 2024",
+                author: "Thế Vinh",
+                authorRole: "Chuyên gia dinh dưỡng thú cưng",
+                authorAvatar: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=200",
+                image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDwM-W-1RmjRH_kVdnjPMzEaMxtjuxjqv7Oa2H5vZXmUMJOPWqLAuKfd5_xDEBV5DDEu_3a4avPtLUbik0awN57ylrp10mFgpsCd1jyAg2rsK7-AbvahEqe2nrO4ECqxsqcKNl8LFD_3TGP4V8Ozf7zGD5RYTirqV4-YsChACrekBk2TuXU_6sI6W63MpC0BvKIk5DyIyddm2-4U5m6kX9RY5CY8QbJw_k0JStXVbUZwbiHkSC9fkMLS1QL--ARfhFhGudmh-iGDTwA",
+                description: "Dị ứng thức ăn ở mèo biểu hiện qua da hoặc hệ tiêu hóa. Việc nhận biết sớm sẽ giúp bạn điều chỉnh chế độ ăn kịp thời.",
+                content: `
+                    <p>Dị ứng thức ăn chiếm khoảng 10% trong số tất cả các loại dị ứng được ghi nhận ở mèo. Điều đáng ngạc nhiên là mèo có thể dị ứng với những loại thức ăn mà chúng đã ăn trong nhiều năm mà không có vấn đề gì trước đó.</p>
+                    
+                    <h2 class="text-headline-md font-bold text-primary dark:text-inverse-primary mt-6 mb-3">Những triệu chứng phổ biến nhất</h2>
+                    <p>Mèo bị dị ứng thức ăn thường biểu hiện qua hai hệ cơ quan chính:</p>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li><strong>Kích ứng da cực độ:</strong> Ngứa ngáy liên tục, cắn và liếm lông quá mức dẫn đến rụng lông mảng lớn (đặc biệt là vùng đầu, cổ và tai).</li>
+                        <li><strong>Rối loạn tiêu hóa:</strong> Nôn mửa thường xuyên sau khi ăn, tiêu chảy mãn tính hoặc đầy hơi khó chịu.</li>
+                        <li><strong>Sưng tấy đỏ:</strong> Xuất hiện các mụn nước nhỏ hoặc viêm loét da do cào xước.</li>
+                    </ul>
+                    
+                    <h2 class="text-headline-md font-bold text-primary dark:text-inverse-primary mt-6 mb-3">Những nguồn gây dị ứng phổ biến</h2>
+                    <p>Nghiên cứu cho thấy protein trong thực phẩm là thủ phạm chính, tiêu biểu gồm có:</p>
+                    <ul class="list-decimal pl-6 space-y-2">
+                        <li>Thịt bò</li>
+                        <li>Sữa và các chế phẩm từ sữa</li>
+                        <li>Thịt cá</li>
+                        <li>Thịt gà (ít phổ biến hơn bò nhưng vẫn có)</li>
+                        <li>Ngô, lúa mì hoặc đậu nành (trong các loại hạt kém chất lượng)</li>
+                    </ul>
+
+                    <div class="bg-red-50 dark:bg-red-950/20 p-6 rounded-2xl border-l-4 border-error my-6">
+                        <p class="font-body-md text-error dark:text-error-container mb-0 font-semibold">"Lưu ý quan trọng: Dị ứng thức ăn khác với Không dung nạp thức ăn. Không dung nạp (ví dụ như bất dung nạp Lactose trong sữa) chỉ gây tiêu chảy tạm thời, trong khi dị ứng là phản ứng tự miễn của hệ thống miễn dịch."</p>
+                    </div>
+
+                    <h2 class="text-headline-md font-bold text-primary dark:text-inverse-primary mt-6 mb-3">Cách xử lý khoa học: Chế độ ăn loại trừ</h2>
+                    <p>Để tìm ra nguồn dị ứng, bác sĩ thú y sẽ hướng dẫn bạn cho mèo thực hiện chế độ ăn loại trừ trong 8-12 tuần. Trong thời gian này, mèo chỉ được ăn nguồn protein hoàn toàn mới (ví dụ thịt cừu, thịt thỏ, hoặc đạm thủy phân) và hoàn toàn không cho ăn bánh thưởng hay thức ăn thừa khác.</p>
+                `
+            },
+            {
+                id: 4,
+                title: "Lịch tiêm phòng đầy đủ giúp bảo vệ chó mèo toàn diện",
+                category: "Sức khỏe",
+                readtime: "5 phút đọc",
+                date: "08 Tháng 5, 2024",
+                author: "Bác sĩ Khánh Linh",
+                authorRole: "Bác sĩ thú y nội trú",
+                authorAvatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=200",
+                image: "https://images.unsplash.com/photo-1584132967334-10e028bd69f7?auto=format&fit=crop&q=80&w=800",
+                description: "Tiêm phòng vaccine là biện pháp hiệu quả nhất để phòng tránh các bệnh truyền nhiễm nguy hiểm gây tử vong ở chó mèo. Hãy xem ngay lịch tiêm chi tiết.",
+                content: `
+                    <p>Vaccine kích thích hệ thống miễn dịch của thú cưng nhận biết và sẵn sàng chống lại các tác nhân gây bệnh truyền nhiễm nguy hiểm. Bỏ qua lịch tiêm vaccine là một trong những nguyên nhân hàng đầu khiến chó mèo con bị tử vong do các virus nguy hiểm như Parvo, Giảm bạch cầu hay Dại.</p>
+                    
+                    <h2 class="text-headline-md font-bold text-primary dark:text-inverse-primary mt-6 mb-3">Lịch tiêm chủng chuẩn y khoa cho Mèo</h2>
+                    <p>Thông thường, mèo con bắt đầu tiêm mũi đầu tiên lúc 6-8 tuần tuổi với vaccine 4-trong-1 (FVRCP):</p>
+                    <table class="min-w-full divide-y divide-outline-variant/30 my-4 text-body-md">
+                        <thead>
+                            <tr class="bg-surface-container text-on-surface font-bold">
+                                <th class="px-4 py-2 text-left">Độ tuổi của mèo</th>
+                                <th class="px-4 py-2 text-left">Loại Mũi Tiêm</th>
+                                <th class="px-4 py-2 text-left">Mục đích phòng ngừa</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-outline-variant/20">
+                            <tr>
+                                <td class="px-4 py-2 font-semibold">6 - 8 tuần tuổi</td>
+                                <td class="px-4 py-2">Mũi 1 (FVRCP)</td>
+                                <td class="px-4 py-2">Giảm bạch cầu, Viêm mũi - khí quản, Calicivirus</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-2 font-semibold">10 - 12 tuần tuổi</td>
+                                <td class="px-4 py-2">Mũi 2 (FVRCP)</td>
+                                <td class="px-4 py-2">Nhắc lại để củng cố hệ miễn dịch</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-2 font-semibold">14 - 16 tuần tuổi</td>
+                                <td class="px-4 py-2">Mũi 3 (FVRCP) + Tiêm Dại</td>
+                                <td class="px-4 py-2">Hoàn tất mũi cơ bản + Phòng virus Dại lây sang người</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-2 font-semibold">Hàng năm (Nhắc lại)</td>
+                                <td class="px-4 py-2">1 mũi FVRCP + 1 mũi Dại</td>
+                                <td class="px-4 py-2">Duy trì kháng thể bảo vệ suốt đời</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h2 class="text-headline-md font-bold text-primary dark:text-inverse-primary mt-6 mb-3">Những điều cần lưu ý khi đưa pet đi tiêm phòng</h2>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li><strong>Chỉ tiêm khi Pet khỏe mạnh:</strong> Tuyệt đối không tiêm khi bé đang có biểu hiện sốt, ho, bỏ ăn, tiêu chảy hoặc đang mang thai.</li>
+                        <li><strong>Theo dõi sau tiêm 30 phút tại viện:</strong> Để phòng ngừa phản ứng sốc phản vệ khẩn cấp (sưng mắt, khó thở, nôn).</li>
+                        <li><strong>Kiêng tắm rửa ít nhất 5 - 7 ngày:</strong> Hãy để cơ thể bé có thời gian tạo kháng thể, tránh bị cảm lạnh làm suy giảm miễn dịch tạm thời.</li>
+                    </ul>
+                `
+            }
+        ];
+
+        // ================= APPLICATION STATE =================
+        let currentCategory = "Tất cả";
+        let bookmarkedIds = JSON.parse(localStorage.getItem('stitch_bookmarks') || '[]');
+        
+        // ================= DYNAMIC TOAST NOTIFICATION SYSTEM =================
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            let bgClass = "bg-white dark:bg-[#1a1c1e] text-on-surface dark:text-[#eae1da] border-l-4 border-primary";
+            let icon = "check_circle";
+            let iconColor = "text-primary dark:text-inverse-primary";
+
+            if (type === 'success') {
+                bgClass = "bg-white dark:bg-[#1a1c1e] text-on-surface dark:text-[#eae1da] border-l-4 border-secondary";
+                icon = "check_circle";
+                iconColor = "text-secondary";
+            } else if (type === 'info') {
+                bgClass = "bg-white dark:bg-[#1a1c1e] text-on-surface dark:text-[#eae1da] border-l-4 border-[#f28c38]";
+                icon = "info";
+                iconColor = "text-[#f28c38]";
+            } else if (type === 'error') {
+                bgClass = "bg-white dark:bg-[#1a1c1e] text-on-surface dark:text-[#eae1da] border-l-4 border-error";
+                icon = "error";
+                iconColor = "text-error";
+            }
+
+            toast.className = `toast ${bgClass} p-4 rounded-xl shadow-xl flex items-center gap-3 border border-outline-variant/30 pointer-events-auto`;
+            toast.innerHTML = `
+                <span class="material-symbols-outlined ${iconColor}">${icon}</span>
+                <span class="font-semibold text-body-sm">${message}</span>
+            `;
+
+            container.appendChild(toast);
+            
+            // Auto remove after animation complete (3 seconds total)
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+
+        // ================= CONFETTI CELEBRATION EFFECT =================
+        function runConfetti() {
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = canvas.parentElement.offsetWidth;
+            canvas.height = canvas.parentElement.offsetHeight;
+
+            const particles = [];
+            const colors = ['#f28c38', '#944a00', '#c5f183', '#456805', '#aaa59d'];
+
+            for (let i = 0; i < 80; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: canvas.height + Math.random() * 20,
+                    size: Math.random() * 6 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    speedY: -Math.random() * 5 - 5,
+                    speedX: Math.random() * 4 - 2,
+                    rotation: Math.random() * 360,
+                    rotSpeed: Math.random() * 4 - 2,
+                    opacity: 1
+                });
+            }
+
+            function animate() {
+                let active = false;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                particles.forEach(p => {
+                    if (p.opacity > 0) {
+                        active = true;
+                        p.y += p.speedY;
+                        p.x += p.speedX;
+                        p.speedY += 0.15; // gravity
+                        p.rotation += p.rotSpeed;
+                        p.opacity -= 0.015;
+
+                        ctx.save();
+                        ctx.translate(p.x, p.y);
+                        ctx.rotate((p.rotation * Math.PI) / 180);
+                        ctx.globalAlpha = p.opacity;
+                        ctx.fillStyle = p.color;
+                        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+                        ctx.restore();
+                    }
+                });
+
+                if (active) {
+                    requestAnimationFrame(animate);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            }
+
+            animate();
+        }
+
+        // ================= RENDERING TEMPLATES =================
+        function updateCategoryCounts() {
+            const counts = { "Dinh dưỡng": 0, "Chăm sóc": 0, "Sức khỏe": 0 };
+            ARTICLE_DB.forEach(art => {
+                if (counts[art.category] !== undefined) {
+                    counts[art.category]++;
+                }
+            });
+
+            document.getElementById('count-dinh-duong').textContent = `(${counts["Dinh dưỡng"]})`;
+            document.getElementById('count-cham-soc').textContent = `(${counts["Chăm sóc"]})`;
+            document.getElementById('count-suc-khoe').textContent = `(${counts["Sức khỏe"]})`;
+        }
+
+        function renderArticlesGrid() {
+            const grid = document.getElementById('articles-grid');
+            grid.innerHTML = "";
+
+            const filtered = ARTICLE_DB.filter(art => currentCategory === "Tất cả" || art.category === currentCategory);
+            document.getElementById('grid-item-count').textContent = `${filtered.length} bài viết`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-12 text-outline">
+                        <span class="material-symbols-outlined text-[48px] mb-2">info</span>
+                        <p class="text-body-md">Không tìm thấy bài viết nào trong chủ đề này.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach(art => {
+                const isBookmarked = bookmarkedIds.includes(art.id);
+                const card = document.createElement('div');
+                card.className = "bg-surface-container-lowest dark:bg-[#1a1c1e] rounded-2xl overflow-hidden ambient-glow border border-outline-variant/30 hover:scale-[1.01] hover:shadow-md transition-all duration-300 flex flex-col justify-between group cursor-pointer relative";
+                
+                card.innerHTML = `
+                    <div onclick="window.location.hash='#article/${art.id}'">
+                        <div class="aspect-video overflow-hidden zoom-img-container relative">
+                            <img class="w-full h-full object-cover" src="${art.image}" alt="${art.title}">
+                            <div class="absolute top-3 left-3 bg-black/40 backdrop-blur-md text-white px-3 py-1 rounded-full text-label-sm font-bold">
+                                ${art.category}
+                            </div>
+                        </div>
+                        <div class="p-5 space-y-3">
+                            <h4 class="font-headline-sm text-headline-sm text-on-surface dark:text-[#f4f0ef] font-bold leading-snug group-hover:text-primary dark:group-hover:text-inverse-primary transition-colors line-clamp-2">
+                                ${art.title}
+                            </h4>
+                            <p class="text-on-surface-variant dark:text-outline-variant text-body-sm line-clamp-2">
+                                ${art.description}
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="p-5 border-t border-outline-variant/20 flex items-center justify-between mt-auto">
+                        <span class="text-outline text-label-sm flex items-center gap-1">
+                            <span class="material-symbols-outlined text-[16px]">schedule</span> ${art.readtime}
+                        </span>
+                        <button class="bookmark-toggle-btn material-symbols-outlined text-[22px] p-2 hover:bg-surface-container dark:hover:bg-[#2d2f31] rounded-full text-primary active:scale-95 transition-all" data-id="${art.id}">
+                            ${isBookmarked ? 'bookmark' : 'bookmark_border'}
+                        </button>
+                    </div>
+                `;
+                
+                // Set bookmarked state explicitly class
+                const btn = card.querySelector('.bookmark-toggle-btn');
+                if (isBookmarked) btn.classList.add('filled');
+
+                // Attach bookmark handler safely
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    toggleBookmark(art.id);
+                });
+
+                grid.appendChild(card);
+            });
+        }
+
+        function renderHeroFeatured() {
+            const container = document.getElementById('featured-hero-container');
+            const featured = ARTICLE_DB[0]; // Article #1 is always featured
+            if (!featured) return;
+
+            const isBookmarked = bookmarkedIds.includes(featured.id);
+
+            container.innerHTML = `
+                <div class="bg-surface-container-lowest dark:bg-[#1a1c1e] rounded-3xl overflow-hidden border border-outline-variant/30 flex flex-col lg:flex-row shadow-sm hover:shadow-md transition-all duration-300">
+                    <div class="lg:w-1/2 overflow-hidden zoom-img-container aspect-video lg:aspect-auto min-h-[300px] relative cursor-pointer" onclick="window.location.hash='#article/${featured.id}'">
+                        <img class="w-full h-full object-cover" src="${featured.image}" alt="${featured.title}">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent lg:hidden"></div>
+                        <div class="absolute bottom-4 left-4 bg-primary text-on-primary px-3 py-1 rounded-full text-label-sm font-bold lg:hidden">
+                            Bài viết nổi bật
+                        </div>
+                    </div>
+                    <div class="lg:w-1/2 p-6 sm:p-8 md:p-10 flex flex-col justify-between space-y-6">
+                        <div class="space-y-4">
+                            <div class="hidden lg:flex items-center gap-3">
+                                <span class="px-3 py-1 bg-primary text-on-primary rounded-full text-label-sm font-bold">Nổi bật</span>
+                                <span class="px-3 py-1 bg-secondary-container dark:bg-secondary-container/20 text-on-secondary-container dark:text-[#c5f183] rounded-full text-label-sm font-bold">${featured.category}</span>
+                            </div>
+                            <h2 onclick="window.location.hash='#article/${featured.id}'" class="text-display-lg font-display-lg font-extrabold text-on-surface dark:text-[#f4f0ef] tracking-tight leading-tight hover:text-primary dark:hover:text-inverse-primary cursor-pointer transition-colors line-clamp-3">
+                                ${featured.title}
+                            </h2>
+                            <p class="text-body-md text-on-surface-variant dark:text-outline-variant line-clamp-3">
+                                ${featured.description}
+                            </p>
+                        </div>
+                        <div class="flex items-center justify-between border-t border-outline-variant/20 pt-5">
+                            <div class="flex items-center gap-2">
+                                <div class="w-9 h-9 rounded-full bg-primary-container overflow-hidden">
+                                    <img src="${featured.authorAvatar}" class="w-full h-full object-cover" alt="${featured.author}">
+                                </div>
+                                <div class="text-left">
+                                    <p class="text-label-sm font-bold text-on-surface dark:text-[#eae1da]">${featured.author}</p>
+                                    <p class="text-[11px] text-outline">${featured.date} • ${featured.readtime}</p>
+                                </div>
+                            </div>
+                            <button id="hero-bookmark-btn" class="material-symbols-outlined text-[24px] p-2 hover:bg-surface-container dark:hover:bg-[#2d2f31] rounded-full text-primary active:scale-95 transition-all ${isBookmarked ? 'filled' : ''}">
+                                ${isBookmarked ? 'bookmark' : 'bookmark_border'}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('hero-bookmark-btn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleBookmark(featured.id);
+            });
+        }
+
+        function renderBookmarksPage() {
+            const grid = document.getElementById('bookmarks-grid');
+            const emptyState = document.getElementById('bookmarks-empty-state');
+            grid.innerHTML = "";
+
+            if (bookmarkedIds.length === 0) {
+                grid.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            grid.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+
+            const bookmarkedArticles = ARTICLE_DB.filter(art => bookmarkedIds.includes(art.id));
+
+            bookmarkedArticles.forEach(art => {
+                const card = document.createElement('div');
+                card.className = "bg-surface-container-lowest dark:bg-[#1a1c1e] rounded-2xl overflow-hidden ambient-glow border border-outline-variant/30 hover:scale-[1.01] hover:shadow-md transition-all duration-300 flex flex-col justify-between group cursor-pointer relative";
+                
+                card.innerHTML = `
+                    <div onclick="window.location.hash='#article/${art.id}'">
+                        <div class="aspect-video overflow-hidden zoom-img-container relative">
+                            <img class="w-full h-full object-cover" src="${art.image}" alt="${art.title}">
+                            <div class="absolute top-3 left-3 bg-black/40 backdrop-blur-md text-white px-3 py-1 rounded-full text-label-sm font-bold">
+                                ${art.category}
+                            </div>
+                        </div>
+                        <div class="p-5 space-y-3">
+                            <h4 class="font-headline-sm text-headline-sm text-on-surface dark:text-[#f4f0ef] font-bold leading-snug group-hover:text-primary dark:group-hover:text-inverse-primary transition-colors line-clamp-2">
+                                ${art.title}
+                            </h4>
+                            <p class="text-on-surface-variant dark:text-outline-variant text-body-sm line-clamp-2">
+                                ${art.description}
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="p-5 border-t border-outline-variant/20 flex items-center justify-between mt-auto">
+                        <span class="text-outline text-label-sm flex items-center gap-1">
+                            <span class="material-symbols-outlined text-[16px]">schedule</span> ${art.readtime}
+                        </span>
+                        <button class="bookmark-toggle-btn material-symbols-outlined text-[22px] p-2 hover:bg-surface-container dark:hover:bg-[#2d2f31] rounded-full text-primary filled active:scale-95 transition-all" data-id="${art.id}">
+                            bookmark
+                        </button>
+                    </div>
+                `;
+
+                card.querySelector('.bookmark-toggle-btn').addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    toggleBookmark(art.id);
+                    renderBookmarksPage(); // re-render immediate
+                });
+
+                grid.appendChild(card);
+            });
+        }
+
+        // ================= BOOKMARK ACTIONS =================
+        function toggleBookmark(id) {
+            id = parseInt(id);
+            const index = bookmarkedIds.indexOf(id);
+            let action = "add";
+
+            if (index > -1) {
+                bookmarkedIds.splice(index, 1);
+                action = "remove";
+                showToast("Đã xóa khỏi mục yêu thích!", "info");
+            } else {
+                bookmarkedIds.push(id);
+                showToast("Đã thêm vào mục yêu thích thành công!", "success");
+            }
+
+            localStorage.setItem('stitch_bookmarks', JSON.stringify(bookmarkedIds));
+            
+            // Sync with current views
+            renderHeroFeatured();
+            renderArticlesGrid();
+            
+            // Update single page details bookmark button if matches active article
+            const detailsBtn = document.getElementById('detail-bookmark-btn');
+            if (detailsBtn && window.location.hash.startsWith('#article/')) {
+                const currentArticleId = parseInt(window.location.hash.split('/')[1]);
+                if (currentArticleId === id) {
+                    const icon = detailsBtn.querySelector('.material-symbols-outlined');
+                    if (action === "add") {
+                        icon.textContent = "bookmark";
+                        icon.classList.add('filled');
+                    } else {
+                        icon.textContent = "bookmark_border";
+                        icon.classList.remove('filled');
+                    }
+                }
+            }
+        }
+
+        // ================= ADVANCED LIVE SEARCH LOGIC =================
+        const searchInput = document.getElementById('search-modal-input');
+        const searchResults = document.getElementById('search-results');
+
+        function highlightMatch(text, query) {
+            if (!query) return text;
+            const regex = new RegExp(`(${query.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&')})`, 'gi');
+            return text.replace(regex, '<mark class="search-match-hl">$1</mark>');
+        }
+
+        function triggerSearchQuery(query) {
+            query = query.trim().toLowerCase();
+            if (!query) {
+                searchResults.innerHTML = `
+                    <div class="text-center text-outline py-8">
+                        <span class="material-symbols-outlined text-[48px] mb-2 text-outline-variant">find_in_page</span>
+                        <p class="text-body-md">Hãy gõ gì đó để tìm kiếm bài viết...</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const matches = ARTICLE_DB.filter(art => 
+                art.title.toLowerCase().includes(query) || 
+                art.description.toLowerCase().includes(query) || 
+                art.category.toLowerCase().includes(query) ||
+                art.content.toLowerCase().includes(query)
+            );
+
+            if (matches.length === 0) {
+                searchResults.innerHTML = `
+                    <div class="text-center text-outline py-8">
+                        <span class="material-symbols-outlined text-[48px] mb-2 text-error">sentiment_dissatisfied</span>
+                        <p class="text-body-md font-semibold text-on-surface">Không tìm thấy bài viết nào phù hợp!</p>
+                        <p class="text-xs text-outline mt-1">Vui lòng thử từ khóa khác như "mèo", "thức ăn", "pate"</p>
+                    </div>
+                `;
+                return;
+            }
+
+            searchResults.innerHTML = "";
+            matches.forEach(art => {
+                const highlightedTitle = highlightMatch(art.title, query);
+                const highlightedDesc = highlightMatch(art.description, query);
+                
+                const item = document.createElement('div');
+                item.className = "flex gap-4 p-3 rounded-xl hover:bg-surface-container-low dark:hover:bg-[#252729] cursor-pointer transition-colors items-center border border-transparent hover:border-outline-variant/30";
+                item.innerHTML = `
+                    <img src="${art.image}" class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover flex-shrink-0" alt="${art.title}">
+                    <div class="flex-grow space-y-1">
+                        <span class="text-[11px] px-2 py-0.5 bg-primary-container/20 text-primary dark:text-inverse-primary rounded-full font-bold">${art.category}</span>
+                        <h4 class="font-bold text-body-md text-on-surface dark:text-[#f4f0ef] leading-tight line-clamp-1">${highlightedTitle}</h4>
+                        <p class="text-xs text-outline line-clamp-1 sm:line-clamp-2">${highlightedDesc}</p>
+                    </div>
+                    <span class="material-symbols-outlined text-primary text-[20px] flex-shrink-0">arrow_forward_ios</span>
+                `;
+                
+                item.addEventListener('click', () => {
+                    toggleSearchModal(false);
+                    window.location.hash = `#article/${art.id}`;
+                });
+                searchResults.appendChild(item);
+            });
+        }
+
+        searchInput.addEventListener('input', (e) => {
+            triggerSearchQuery(e.target.value);
+        });
+
+        // Quick keyword buttons action
+        document.querySelectorAll('.quick-search-tag').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const kw = btn.getAttribute('data-keyword');
+                searchInput.value = kw;
+                triggerSearchQuery(kw);
+            });
+        });
+
+        // Search modal toggle helper
+        function toggleSearchModal(open) {
+            const modal = document.getElementById('search-modal');
+            if (open) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                searchInput.focus();
+            } else {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                searchInput.value = "";
+                searchResults.innerHTML = `
+                    <div class="text-center text-outline py-8">
+                        <span class="material-symbols-outlined text-[48px] mb-2 text-outline-variant">find_in_page</span>
+                        <p class="text-body-md">Hãy gõ gì đó để tìm kiếm bài viết...</p>
+                    </div>
+                `;
+            }
+        }
+
+        document.getElementById('trigger-search').addEventListener('click', () => toggleSearchModal(true));
+        document.getElementById('close-search').addEventListener('click', () => toggleSearchModal(false));
+        document.getElementById('search-modal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('search-modal')) {
+                toggleSearchModal(false);
+            }
+        });
+
+        // ================= DYNAMIC LOCAL STORAGE COMMENT SYSTEM =================
+        function generateAvatar(name) {
+            const firstLetter = name ? name.trim().charAt(0).toUpperCase() : 'A';
+            const colors = [
+                'bg-[#f28c38] text-white',
+                'bg-[#944a00] text-white',
+                'bg-[#456805] text-white',
+                'bg-[#c5f183] text-[#4b6f0d]',
+                'bg-[#aaa59d] text-white',
+                'bg-blue-500 text-white',
+                'bg-purple-500 text-white',
+                'bg-rose-500 text-white'
+            ];
+            
+            // Choose deterministic color based on char code
+            const index = firstLetter.charCodeAt(0) % colors.length;
+            return { letter: firstLetter, bg: colors[index] };
+        }
+
+        function loadComments(articleId) {
+            const allComments = JSON.parse(localStorage.getItem(`comments_art_${articleId}`) || '[]');
+            const container = document.getElementById('comments-list');
+            const headerTitle = document.getElementById('comments-header-title');
+            
+            // Count total including replies
+            let count = 0;
+            allComments.forEach(c => {
+                count++;
+                if(c.replies) count += c.replies.length;
+            });
+            headerTitle.textContent = `Bình luận (${count})`;
+
+            container.innerHTML = "";
+
+            if (allComments.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-8 text-outline">
+                        <span class="material-symbols-outlined text-[40px] mb-2">forum</span>
+                        <p class="text-body-md">Chưa có bình luận nào. Hãy chia sẻ ý kiến của bạn đầu tiên nhé!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // Render root comments
+            allComments.forEach((comment, cIndex) => {
+                const avatar = generateAvatar(comment.author);
+                const commentEl = document.createElement('div');
+                commentEl.className = "flex gap-4 border-b border-outline-variant/10 pb-6";
+                
+                let repliesHtml = "";
+                if (comment.replies && comment.replies.length > 0) {
+                    comment.replies.forEach((rep, rIndex) => {
+                        const repAvatar = generateAvatar(rep.author);
+                        repliesHtml += `
+                            <div class="flex gap-3 bg-surface-container/30 p-3 rounded-xl border-l-2 border-primary/30 mt-3 pl-4">
+                                <div class="w-8 h-8 rounded-full ${repAvatar.bg} flex-shrink-0 flex items-center justify-center font-bold text-sm">
+                                    ${repAvatar.letter}
+                                </div>
+                                <div class="flex-grow">
+                                    <p class="font-label-sm text-label-sm text-on-surface dark:text-[#f4f0ef] font-bold">
+                                        ${rep.author} 
+                                        <span class="font-normal text-[11px] text-outline ml-2">${rep.time}</span>
+                                    </p>
+                                    <p class="mt-1 text-body-md text-on-surface-variant dark:text-outline-variant">${rep.text}</p>
+                                </div>
+                            </div>
+                        `;
+                    });
+                }
+
+                commentEl.innerHTML = `
+                    <div class="w-10 h-10 rounded-full ${avatar.bg} flex-shrink-0 flex items-center justify-center font-bold text-md">
+                        ${avatar.letter}
+                    </div>
+                    <div class="flex-grow space-y-2">
+                        <div class="bg-surface-container-low dark:bg-[#252729] p-4 rounded-2xl rounded-tl-none">
+                            <div class="flex justify-between items-center">
+                                <p class="font-label-md text-label-md text-on-surface dark:text-[#f4f0ef] font-bold">
+                                    ${comment.author} 
+                                    <span class="font-normal text-[11px] text-outline ml-2">${comment.time}</span>
+                                </p>
+                            </div>
+                            <p class="mt-1 text-body-md text-on-surface-variant dark:text-outline-variant leading-relaxed">${comment.text}</p>
+                        </div>
+                        
+                        <div class="flex gap-4 ml-2 text-label-sm text-outline">
+                            <button class="comment-like-btn flex items-center gap-1 hover:text-primary transition-colors ${comment.userLiked ? 'text-primary font-bold' : ''}" onclick="likeComment(${articleId}, ${cIndex})">
+                                <span class="material-symbols-outlined text-[16px] ${comment.userLiked ? 'filled' : ''}">thumb_up</span> 
+                                Hữu ích (${comment.likes || 0})
+                            </button>
+                            <button class="comment-reply-btn flex items-center gap-1 hover:text-primary transition-colors" onclick="showReplyBox(this, ${articleId}, ${cIndex})">
+                                <span class="material-symbols-outlined text-[16px]">reply</span> Trả lời
+                            </button>
+                        </div>
+
+                        <!-- Nested Replies -->
+                        <div class="space-y-2 mt-2 w-full">
+                            ${repliesHtml}
+                        </div>
+                    </div>
+                `;
+
+                container.appendChild(commentEl);
+            });
+        }
+
+        function postComment(articleId) {
+            const authorInput = document.getElementById('comment-author-name');
+            const emailInput = document.getElementById('comment-author-email');
+            const textInput = document.getElementById('comment-text');
+
+            const author = authorInput.value.trim() || "Khách ẩn danh";
+            const text = textInput.value.trim();
+
+            if (!text) {
+                showToast("Vui lòng nhập nội dung bình luận!", "error");
+                return;
+            }
+
+            const newComment = {
+                author: author,
+                email: emailInput.value.trim() || "",
+                text: text,
+                time: "Vừa xong",
+                likes: 0,
+                userLiked: false,
+                replies: []
+            };
+
+            const comments = JSON.parse(localStorage.getItem(`comments_art_${articleId}`) || '[]');
+            comments.unshift(newComment); // Add new comment at top
+            localStorage.setItem(`comments_art_${articleId}`, JSON.stringify(comments));
+
+            // Reset input fields
+            textInput.value = "";
+            authorInput.value = "";
+            emailInput.value = "";
+
+            showToast("Đã gửi bình luận của bạn thành công!", "success");
+            loadComments(articleId);
+        }
+
+        function likeComment(articleId, index) {
+            const comments = JSON.parse(localStorage.getItem(`comments_art_${articleId}`) || '[]');
+            const comment = comments[index];
+            if(!comment) return;
+
+            if (comment.userLiked) {
+                comment.likes = Math.max(0, (comment.likes || 0) - 1);
+                comment.userLiked = false;
+                showToast("Đã bỏ thích bình luận!", "info");
+            } else {
+                comment.likes = (comment.likes || 0) + 1;
+                comment.userLiked = true;
+                showToast("Bạn đã thích bình luận này!", "success");
+            }
+
+            comments[index] = comment;
+            localStorage.setItem(`comments_art_${articleId}`, JSON.stringify(comments));
+            loadComments(articleId);
+        }
+
+        function showReplyBox(btnElement, articleId, commentIndex) {
+            const parentElement = btnElement.parentElement.parentElement;
+            
+            // Check if reply box already exists
+            const existingBox = parentElement.querySelector('.reply-box');
+            if (existingBox) {
+                existingBox.remove();
+                return;
+            }
+
+            const replyBox = document.createElement('div');
+            replyBox.className = "reply-box flex gap-3 p-3 bg-surface-container-low dark:bg-[#252729] rounded-xl mt-3";
+            replyBox.innerHTML = `
+                <input type="text" placeholder="Tên..." class="reply-name-input bg-surface dark:bg-[#1a1c1e] text-on-surface border border-outline-variant/30 rounded-lg px-2 py-1 text-xs w-24 outline-none focus:border-primary">
+                <input type="text" placeholder="Viết phản hồi..." class="reply-text-input flex-grow bg-surface dark:bg-[#1a1c1e] text-on-surface border border-outline-variant/30 rounded-lg px-3 py-1 text-xs outline-none focus:border-primary">
+                <button class="bg-primary text-on-primary text-xs px-3 py-1 rounded-lg soft-tactile font-bold" onclick="submitReply(this, ${articleId}, ${commentIndex})">Gửi</button>
+            `;
+            parentElement.appendChild(replyBox);
+            replyBox.querySelector('.reply-text-input').focus();
+        }
+
+        function submitReply(btnElement, articleId, commentIndex) {
+            const box = btnElement.parentElement;
+            const nameInput = box.querySelector('.reply-name-input');
+            const textInput = box.querySelector('.reply-text-input');
+
+            const name = nameInput.value.trim() || "Ẩn danh";
+            const text = textInput.value.trim();
+
+            if (!text) {
+                showToast("Nội dung phản hồi không được trống!", "error");
+                return;
+            }
+
+            const comments = JSON.parse(localStorage.getItem(`comments_art_${articleId}`) || '[]');
+            const comment = comments[commentIndex];
+            if (!comment) return;
+
+            if(!comment.replies) comment.replies = [];
+            comment.replies.push({
+                author: name,
+                text: text,
+                time: "Vừa xong"
+            });
+
+            comments[commentIndex] = comment;
+            localStorage.setItem(`comments_art_${articleId}`, JSON.stringify(comments));
+
+            box.remove();
+            showToast("Đã gửi phản hồi thành công!", "success");
+            loadComments(articleId);
+        }
+
+        // ================= ROUTING ENGINE (SPA CONTROLLER) =================
+        function handleRouting() {
+            const hash = window.location.hash || '#home';
+            
+            // Hide all views first
+            document.getElementById('view-home').classList.add('hidden');
+            document.getElementById('view-article').classList.add('hidden');
+            document.getElementById('view-bookmarks').classList.add('hidden');
+
+            // Reset navigation header links active state
+            document.querySelectorAll('nav a').forEach(link => {
+                link.className = "text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-inverse-primary py-1 transition-all";
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (hash === '#home' || hash.startsWith('#home?')) {
+                document.getElementById('view-home').classList.remove('hidden');
+                document.getElementById('nav-home').className = "text-primary dark:text-inverse-primary border-b-2 border-primary dark:border-inverse-primary py-1 transition-all font-bold";
+                
+                // Read Category filter if present in URL query
+                const urlParams = new URLSearchParams(hash.split('?')[1] || "");
+                const catParam = urlParams.get('cat');
+                
+                if (catParam && ["Dinh dưỡng", "Chăm sóc", "Sức khỏe"].includes(catParam)) {
+                    currentCategory = catParam;
+                } else {
+                    currentCategory = "Tất cả";
+                }
+
+                // Sync category filter chips classes
+                document.querySelectorAll('.cat-filter-btn').forEach(btn => {
+                    const cat = btn.getAttribute('data-category');
+                    if (cat === currentCategory) {
+                        btn.className = "cat-filter-btn px-4 py-2 rounded-full font-label-md text-label-md bg-primary text-on-primary soft-tactile font-bold";
+                    } else {
+                        btn.className = "cat-filter-btn px-4 py-2 rounded-full font-label-md text-label-md bg-surface-container-highest dark:bg-[#2d2f31] text-on-surface hover:bg-surface-variant transition-colors";
+                    }
+                });
+
+                // Update sub nav tags in header
+                if (currentCategory === "Dinh dưỡng") document.getElementById('nav-dinh-duong').className = "text-primary dark:text-inverse-primary border-b-2 border-primary py-1 font-bold";
+                if (currentCategory === "Chăm sóc") document.getElementById('nav-cham-soc').className = "text-primary dark:text-inverse-primary border-b-2 border-primary py-1 font-bold";
+                if (currentCategory === "Sức khỏe") document.getElementById('nav-suc-khoe').className = "text-primary dark:text-inverse-primary border-b-2 border-primary py-1 font-bold";
+
+                renderHeroFeatured();
+                renderArticlesGrid();
+
+            } else if (hash.startsWith('#article/')) {
+                const articleId = parseInt(hash.split('/')[1]);
+                const article = ARTICLE_DB.find(art => art.id === articleId);
+
+                if (!article) {
+                    showToast("Không tìm thấy bài viết!", "error");
+                    window.location.hash = "#home";
+                    return;
+                }
+
+                document.getElementById('view-article').classList.remove('hidden');
+                
+                // Render detail views content
+                document.getElementById('breadcrumb-category').textContent = article.category;
+                document.getElementById('breadcrumb-category').onclick = () => {
+                    window.location.hash = `#home?cat=${article.category}`;
+                };
+                document.getElementById('breadcrumb-title').textContent = article.title;
+                document.getElementById('article-detail-cat').textContent = article.category;
+                document.getElementById('article-detail-title').textContent = article.title;
+                document.getElementById('article-detail-date').textContent = article.date;
+                document.getElementById('article-detail-readtime').textContent = article.readtime;
+                document.getElementById('article-detail-author-name').textContent = article.author;
+                document.getElementById('article-detail-author-role').textContent = article.authorRole;
+                document.getElementById('article-detail-author-avatar').src = article.authorAvatar;
+                document.getElementById('article-detail-img').src = article.image;
+                document.getElementById('article-detail-content').innerHTML = article.content;
+
+                // Sync bookmark status icon
+                const isBookmarked = bookmarkedIds.includes(article.id);
+                const icon = document.getElementById('detail-bookmark-btn').querySelector('.material-symbols-outlined');
+                if (isBookmarked) {
+                    icon.textContent = "bookmark";
+                    icon.classList.add('filled');
+                } else {
+                    icon.textContent = "bookmark_border";
+                    icon.classList.remove('filled');
+                }
+
+                // Bookmark action hook
+                const cloneBtn = document.getElementById('detail-bookmark-btn');
+                const newClone = cloneBtn.cloneNode(true);
+                cloneBtn.parentNode.replaceChild(newClone, cloneBtn);
+                newClone.addEventListener('click', () => toggleBookmark(article.id));
+
+                // Related Posts
+                const relatedGrid = document.getElementById('related-posts-grid');
+                relatedGrid.innerHTML = "";
+                
+                const related = ARTICLE_DB.filter(art => art.id !== article.id && art.category === article.category).slice(0, 2);
+                related.forEach(rel => {
+                    const card = document.createElement('div');
+                    card.className = "bg-surface-container-lowest dark:bg-[#1a1c1e] rounded-xl overflow-hidden ambient-glow border border-outline-variant/30 hover:scale-[1.01] transition-transform cursor-pointer flex flex-col";
+                    card.innerHTML = `
+                        <div onclick="window.location.hash='#article/${rel.id}'" class="aspect-video">
+                            <img class="w-full h-full object-cover" src="${rel.image}" alt="${rel.title}">
+                        </div>
+                        <div class="p-5 flex-grow flex flex-col justify-between space-y-2">
+                            <div>
+                                <span class="inline-block px-3 py-1 bg-secondary-container dark:bg-secondary-container/20 text-on-secondary-container dark:text-[#c5f183] rounded-full text-label-sm font-bold mb-2">${rel.category}</span>
+                                <h4 class="font-headline-sm text-headline-sm text-on-surface dark:text-[#f4f0ef] leading-snug line-clamp-2">${rel.title}</h4>
+                            </div>
+                            <p class="text-outline text-body-sm pt-2 border-t border-outline-variant/10 mt-auto">${rel.date} • ${rel.readtime}</p>
+                        </div>
+                    `;
+                    relatedGrid.appendChild(card);
+                });
+
+                // Load comments board
+                loadComments(article.id);
+
+                // Comments send action hook
+                const submitBtn = document.getElementById('submit-comment-btn');
+                const newSubmitBtn = submitBtn.cloneNode(true);
+                submitBtn.parentNode.replaceChild(newSubmitBtn, submitBtn);
+                newSubmitBtn.addEventListener('click', () => postComment(article.id));
+
+                // Sharing buttons action
+                document.querySelectorAll('.share-fb-btn').forEach(btn => {
+                    btn.onclick = () => showToast("Đang mở hộp thoại chia sẻ Facebook...", "success");
+                });
+                document.querySelectorAll('.share-zalo-btn').forEach(btn => {
+                    btn.onclick = () => showToast("Đang mở hộp thoại chia sẻ Zalo...", "success");
+                });
+
+            } else if (hash === '#bookmarks') {
+                document.getElementById('view-bookmarks').classList.remove('hidden');
+                document.getElementById('nav-bookmarks').className = "text-primary dark:text-inverse-primary border-b-2 border-primary py-1 font-bold flex items-center gap-1";
+                renderBookmarksPage();
+            }
+        }
+
+        // ================= GENERAL GLOBAL LISTENERS =================
+        
+        // Category chips filters on click
+        document.querySelectorAll('.cat-filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const cat = btn.getAttribute('data-category');
+                if (cat === "Tất cả") {
+                    window.location.hash = "#home";
+                } else {
+                    window.location.hash = `#home?cat=${cat}`;
+                }
+            });
+        });
+
+        // Copy link action (simulated custom toast)
+        function copyLinkAction() {
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                showToast("Đã sao chép liên kết vào bộ nhớ tạm thành công!", "success");
+            }).catch(() => {
+                // Fallback if clip fails
+                showToast("Đã sao chép liên kết cẩm nang!", "success");
+            });
+        }
+        document.getElementById('copy-top-link').addEventListener('click', copyLinkAction);
+        document.querySelectorAll('.copy-bottom-link').forEach(btn => {
+            btn.addEventListener('click', copyLinkAction);
+        });
+
+        // Theme Toggle logic
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const htmlElement = document.documentElement;
+        
+        // Load initial theme from localStorage
+        const storedTheme = localStorage.getItem('stitch_theme') || 'light';
+        if (storedTheme === 'dark') {
+            htmlElement.classList.add('dark');
+            themeToggleBtn.textContent = 'light_mode';
+        } else {
+            htmlElement.classList.remove('dark');
+            themeToggleBtn.textContent = 'dark_mode';
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            htmlElement.classList.toggle('dark');
+            const isDark = htmlElement.classList.contains('dark');
+            themeToggleBtn.textContent = isDark ? 'light_mode' : 'dark_mode';
+            localStorage.setItem('stitch_theme', isDark ? 'dark' : 'light');
+            showToast(isDark ? "Đã chuyển sang giao diện Tối!" : "Đã chuyển sang giao diện Sáng!", "info");
+        });
+
+        // Drawer slider action mobile
+        const openDrawerBtn = document.getElementById('open-drawer');
+        const closeDrawerBtn = document.getElementById('close-drawer');
+        const drawerOverlay = document.getElementById('drawer-overlay');
+        const drawerContent = document.getElementById('drawer-content');
+
+        function toggleDrawer(open) {
+            if (open) {
+                drawerOverlay.classList.remove('hidden');
+                setTimeout(() => {
+                    drawerOverlay.classList.remove('opacity-0');
+                    drawerOverlay.classList.add('opacity-100');
+                    drawerContent.classList.remove('-translate-x-full');
+                    drawerContent.classList.add('translate-x-0');
+                }, 10);
+            } else {
+                drawerOverlay.classList.add('opacity-0');
+                drawerOverlay.classList.remove('opacity-100');
+                drawerContent.classList.add('-translate-x-full');
+                drawerContent.classList.remove('translate-x-0');
+                setTimeout(() => {
+                    drawerOverlay.classList.add('hidden');
+                }, 300);
+            }
+        }
+
+        openDrawerBtn.addEventListener('click', () => toggleDrawer(true));
+        closeDrawerBtn.addEventListener('click', () => toggleDrawer(false));
+        drawerOverlay.addEventListener('click', (e) => {
+            if (e.target === drawerOverlay) {
+                toggleDrawer(false);
+            }
+        });
+
+        // Interactive Newsletter Submit
+        document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = e.target.querySelector('input').value;
+            showToast(`Cảm ơn! Cẩm nang PDF đã được gửi đến email: ${email}`, "success");
+            e.target.reset();
+            runConfetti();
+        });
+
+        // Listen for router changes
+        window.addEventListener('hashchange', handleRouting);
+        
+        // Initial setup on load
+        window.addEventListener('DOMContentLoaded', () => {
+            updateCategoryCounts();
+            handleRouting();
+            
+            // Set simple active scale haptic triggers
+            document.querySelectorAll('button, a').forEach(btn => {
+                btn.addEventListener('touchstart', function() {
+                    this.classList.add('scale-95');
+                });
+                btn.addEventListener('touchend', function() {
+                    this.classList.remove('scale-95');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
